@@ -8,7 +8,7 @@ schema: 2.0.0
 # New-UnifiedEnvironmentV2
 
 ## SYNOPSIS
-Deploy a new Unified environment through the Power Platform SDK.
+Deploy a Unified environment via the Power Platform SDK.
 
 ## SYNTAX
 
@@ -21,20 +21,10 @@ New-UnifiedEnvironmentV2 [-Type] <String> [-Name] <String> [[-CustomDomainName] 
 ```
 
 ## DESCRIPTION
-Deploys a new Unified environment in Power Platform Admin Center (PPAC).
+Deploys a Finance and Operations Unified environment (UDE or USE) through the bundled
+Power Platform SDK instead of the legacy Business App Platform endpoint.
 
-This is the second generation of New-UnifiedEnvironment.
-The shell
-environment is provisioned through the bundled Power Platform SDK
-(POST /environmentmanagement/provisioning/environments) instead of
-the legacy Business App Platform endpoint.
-
-Support D365 Finance and Operations, either Developer Edition (UDE) or Unified Sandbox Environment (USE).
-
-Location and template values are validated against the provisioning
-discovery cache before anything is sent to the API, so an unknown
-location, an unavailable template, or a license-gated SKU combination
-fails immediately with the valid values instead of a late timeout.
+Input is validated against the provisioning cache before anything is sent.
 
 ## EXAMPLES
 
@@ -43,44 +33,58 @@ fails immediately with the valid values instead of a late timeout.
 New-UnifiedEnvironmentV2 -Type "UDE" -Name "MyUdeEnv" -Location "europe"
 ```
 
-This will create a new Unified Developer Environment (UDE) named "MyUdeEnv" in the "europe" location.
-It will include a demo database by default.
-It will get a default/unique domain name assigned by Power Platform.
-It will take the latest available version of Finance and Operations.
-It will not restrict access to the environment.
+Creates a Unified Developer Environment with all optional settings left at their defaults.
+It creates a sandbox with developer tools, because -Type is "UDE".
+It shows "MyUdeEnv" as the display name in PPAC, from -Name.
+It deploys to the "europe" region given by -Location.
+It uses the default -Template, D365_DeveloperEdition.
+It uses the tenant default language, because -Language is omitted.
+It uses the tenant default currency, because -Currency is omitted.
+It lets Power Platform assign a domain, because -CustomDomainName is omitted.
+It installs the latest version, because -Version is omitted.
+It includes a demo database, because -NoDemoDb is not set.
+It does not restrict access, because -SecurityGroup is omitted.
+It waits 60 seconds after the environment is ready (-PostProvisionDelaySeconds).
+It waits up to 60 minutes for the Ready state (-ReadyStateTimeoutMinutes).
 
 ### EXAMPLE 2
 ```
 New-UnifiedEnvironmentV2 -Type "UDE" -Name "MyUdeEnv" -Location "europe" -CustomDomainName "myudeenv"
 ```
 
-This will create a new Unified Developer Environment (UDE) named "MyUdeEnv" in the "europe" location.
-It will include a demo database by default.
-It will get the custom domain name "myudeenv".
-It will take the latest available version of Finance and Operations.
-It will not restrict access to the environment.
+Creates a Unified Developer Environment with a custom domain name.
+It creates a sandbox with developer tools, because -Type is "UDE".
+It shows "MyUdeEnv" as the display name in PPAC, from -Name.
+It deploys to the "europe" region given by -Location.
+It uses "myudeenv" in the environment URLs, from -CustomDomainName.
+It uses the default -Template, D365_DeveloperEdition.
+It uses the tenant default language, because -Language is omitted.
+It uses the tenant default currency, because -Currency is omitted.
+It waits 60 seconds after the environment is ready (-PostProvisionDelaySeconds).
+It waits up to 60 minutes for the Ready state (-ReadyStateTimeoutMinutes).
 
 ### EXAMPLE 3
 ```
 New-UnifiedEnvironmentV2 -Type "UDE" -Name "MyUdeEnv" -Location "europe" -Version "10.0.44" -WhatIf
 ```
 
-This will show the resolved provisioning payload without creating anything.
-It will install version 10.0.44 of Finance and Operations when run without -WhatIf.
+Shows the resolved provisioning payload without creating anything.
+It previews a sandbox with developer tools, because -Type is "UDE".
+It previews "MyUdeEnv" as the display name, from -Name.
+It previews the "europe" region given by -Location.
+It would install Finance and Operations 10.0.44, from -Version.
+It only shows the payload and creates nothing, because of -WhatIf.
+It shows the default -Template, D365_DeveloperEdition.
+It shows the tenant default language, because -Language is omitted.
+It shows the tenant default currency, because -Currency is omitted.
+It shows no domain, so Power Platform would assign one (-CustomDomainName).
+It would pause 60 seconds after it is ready (-PostProvisionDelaySeconds).
+It would wait up to 60 minutes for the Ready state (-ReadyStateTimeoutMinutes).
 
 ## PARAMETERS
 
 ### -Type
-Instructs the cmdlet to create either a Unified Sandbox Environment (USE) or a Unified Developer Environment (UDE).
-
-Valid values are:
-- "USE": Deploys a Unified Sandbox Environment (USE) which is a sandbox environment without developer tools.
-- "UDE": Deploys a Unified Developer Environment (UDE) which is a sandbox environment with developer tools.
-
-The type constrains the template: "UDE" only works with
-"D365_DeveloperEdition", while "USE" requires a Finance and
-Operations template ("D365_FinOps*") and can never use the developer
-edition.
+UDE (sandbox with developer tools) or USE (sandbox without developer tools).
 
 ```yaml
 Type: String
@@ -110,15 +114,9 @@ Accept wildcard characters: False
 ```
 
 ### -CustomDomainName
-The custom domain name to be associated with the new environment.
-
-E.g.
-"demo-time" will create the environment URLs:
-- "https://demo-time.crmX.dynamics.com".
-- "https://demo-time.operations.eu.dynamics.com"
-
-Use lowercase.
-When omitted, Power Platform assigns a domain name.
+Lowercase domain prefix, e.g.
+"demo-time".
+When omitted, Power Platform assigns one.
 
 ```yaml
 Type: String
@@ -133,14 +131,9 @@ Accept wildcard characters: False
 ```
 
 ### -Location
-The deployment location for the new environment.
-
-Use the location name (e.g.
-"europe").
-Display names such as
-"Europe" are accepted and normalized.
-Tab completion lists the
-available locations.
+Deployment location, e.g.
+"europe".
+Tab completion lists the available locations.
 
 ```yaml
 Type: String
@@ -155,20 +148,8 @@ Accept wildcard characters: False
 ```
 
 ### -Template
-The provisioning template to apply (e.g.
-"D365_DeveloperEdition").
-
-Only Finance and Operations templates ("D365_FinOps*") and the
-developer edition ("D365_DeveloperEdition") are supported.
-
-The environment type constrains the choice: "UDE" requires
-"D365_DeveloperEdition", while "USE" requires a "D365_FinOps*"
-template (its default must be overridden explicitly).
-
-Tab completion lists the supported templates available for the
-selected location and type.
-The template is validated for the
-Sandbox SKU before anything is provisioned.
+UDE needs D365_DeveloperEdition, USE a D365_FinOps* template.
+Default: D365_DeveloperEdition
 
 ```yaml
 Type: String
@@ -183,15 +164,9 @@ Accept wildcard characters: False
 ```
 
 ### -Language
-The base language of the new environment, as a locale id (e.g.
-1033)
-or a language name (e.g.
-"English (United States)").
-
-Tab completion lists the available languages for the selected
-location, with the tenant default first.
-When omitted, the tenant
-default language is used.
+Base language as locale id (e.g.
+1033) or name.
+When omitted, the tenant default is used.
 
 ```yaml
 Type: String
@@ -206,13 +181,9 @@ Accept wildcard characters: False
 ```
 
 ### -Currency
-The currency code of the new environment (e.g.
-"USD").
-
-Tab completion lists the available currencies for the selected
-location, with the tenant default first.
-When omitted, the tenant
-default currency is used.
+Currency code, e.g.
+"DKK".
+When omitted, the tenant default currency is used.
 
 ```yaml
 Type: String
@@ -272,9 +243,8 @@ Accept wildcard characters: False
 ```
 
 ### -EnvironmentGroup
-The ID or display name of the environment group in which to create the shell environment.
-
-Note that this will make the environment a managed environment.
+ID or display name of the environment group.
+Makes the environment a managed environment.
 
 ```yaml
 Type: String
@@ -289,9 +259,8 @@ Accept wildcard characters: False
 ```
 
 ### -PostProvisionDelaySeconds
-Additional delay (in seconds) after the shell environment reports as ready.
-
-This pause helps ensure the platform application package endpoint is fully ready before install is attempted.
+Extra wait in seconds after the environment is ready, before package install.
+Default: 60
 
 ```yaml
 Type: Int32
@@ -306,9 +275,8 @@ Accept wildcard characters: False
 ```
 
 ### -ReadyStateTimeoutMinutes
-Maximum number of minutes to wait for the environment to reach state 'Ready'.
-
-Prevents endless waiting when an environment is stuck in a non-ready state.
+Maximum minutes to wait for the environment to reach state Ready.
+Default: 60
 
 ```yaml
 Type: Int32
@@ -338,9 +306,8 @@ Accept wildcard characters: False
 ```
 
 ### -EarlyRelease
-Instructs the cmdlet to create the environment in the early release cycle.
-
-Note that not all locations support early release environments.
+Creates the environment in the early release cycle.
+Not all locations support this.
 
 ```yaml
 Type: SwitchParameter

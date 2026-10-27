@@ -208,7 +208,7 @@ This is for the things that concern the underlying Unified (Developer / Sandbox 
 | [Get-UnifiedEnvironmentOperationError](Get-UnifiedEnvironmentOperationError) | Get Finance and Operations operation errors for a Unified environment. |
 | [Get-UnifiedEnvironmentPackage](Get-UnifiedEnvironmentPackage) | Get UDE environment packages. |
 | [New-UnifiedEnvironment](New-UnifiedEnvironment) | Deploy a new Unified Environment in Power Platform Admin Center (PPAC). |
-| [New-UnifiedEnvironmentV2](New-UnifiedEnvironmentV2) | Deploy a new Unified environment through the Power Platform SDK. |
+| [New-UnifiedEnvironmentV2](New-UnifiedEnvironmentV2) | Deploy a Unified environment via the Power Platform SDK. |
 | [Remove-UnifiedEnvironment](Remove-UnifiedEnvironment) | Remove a unified environment from a Power Platform tenant. |
 | [Remove-UnifiedEnvironmentModule](Remove-UnifiedEnvironmentModule) | Remove UDE environment modules. |
 | [Remove-UnifiedEnvironmentPackage](Remove-UnifiedEnvironmentPackage) | Remove UDE environment packages. |
