@@ -8,7 +8,7 @@ schema: 2.0.0
 # Get-UnifiedEnvironment
 
 ## SYNOPSIS
-Get Unified Environment in Power Platform Admin Center (PPAC).
+Get Unified Environments from Power Platform Admin Center.
 
 ## SYNTAX
 
@@ -48,51 +48,55 @@ Support D365 Finance and Operations, either Developer Edition (UDE) or Unified S
 Get-UnifiedEnvironment
 ```
 
-This will retrieve all available UDE/USE/UPE environments.
+It will retrieve all available UDE, USE, and UPE environments.
 
 ### EXAMPLE 2
 ```
 Get-UnifiedEnvironment -EnvironmentId "env-123"
 ```
 
-This will retrieve the UDE/USE/UPE environment with the specified environment ID.
+It will retrieve a single UDE, USE, or UPE environment.
+It applies -EnvironmentId to match name, GUID, or LCS ID.
 
 ### EXAMPLE 3
 ```
 Get-UnifiedEnvironment -SkipVersionDetails
 ```
 
-This will retrieve all available UDE/USE/UPE environments without version details.
+It will retrieve all environments without version details.
+It applies -SkipVersionDetails to skip the version lookup.
 
 ### EXAMPLE 4
 ```
 Get-UnifiedEnvironment -UdeOnly
 ```
 
-This will retrieve only UDE environments.
+It will retrieve only UDE environments.
+It applies -UdeOnly to exclude USE environments.
 
 ### EXAMPLE 5
 ```
 Get-UnifiedEnvironment -UseOnly
 ```
 
-This will retrieve only USE environments.
+It will retrieve only USE environments.
+It applies -UseOnly to exclude UDE environments.
 
 ### EXAMPLE 6
 ```
 Get-UnifiedEnvironment -AsExcelOutput
 ```
 
-This will export the retrieved UDE/USE/UPE environments to an Excel file.
+It will export the retrieved environments to an Excel file.
+It applies -AsExcelOutput to write the results to Excel.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The ID of the environment to retrieve.
+Environment name, GUID, or LCS ID to retrieve.
+Supports wildcards.
 
-Supports wildcard patterns.
-
-Can be either the environment name, the environment GUID (PPAC) or the LCS environment ID.
+Default: "*".
 
 ```yaml
 Type: String
@@ -107,9 +111,7 @@ Accept wildcard characters: False
 ```
 
 ### -SkipVersionDetails
-Instructs the function to skip retrieving version details.
-
-Will result in faster execution, but will not include version information and tell you if the environment is UDE or USE.
+Skips the per-environment version lookup for faster results.
 
 ```yaml
 Type: SwitchParameter
