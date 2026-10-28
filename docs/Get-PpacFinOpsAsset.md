@@ -12,10 +12,18 @@ Downloads FinOps assets for any build.
 
 ## SYNTAX
 
+### ByBuild (Default)
 ```
 Get-PpacFinOpsAsset [[-AppVersion] <String>] [[-Build] <String>] [[-Asset] <String[]>] [[-Kind] <String>]
- [-Download] [[-Path] <String>] [-Force] [[-EnvironmentId] <String>] [[-OutputPath] <String>] [-AsExcelOutput]
+ [-Download] [[-Path] <String>] [-Force] [[-OutputPath] <String>] [-AsExcelOutput]
  [-ProgressAction <ActionPreference>] [<CommonParameters>]
+```
+
+### ByEnvironment
+```
+Get-PpacFinOpsAsset [[-Asset] <String[]>] [[-Kind] <String>] [-Download] [[-Path] <String>] [-Force]
+ [-EnvironmentId] <String> [[-OutputPath] <String>] [-AsExcelOutput] [-ProgressAction <ActionPreference>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -30,6 +38,8 @@ Get-PpacFinOpsAsset -Build "10.0.2790.46"
 ```
 
 Resolves download URLs for that build.
+It selects the version with -Build.
+It keeps downloads under the default -Path.
 
 ### EXAMPLE 2
 ```
@@ -37,13 +47,22 @@ Get-PpacFinOpsBuild -Latest | Get-PpacFinOpsAsset -Kind NuGet -Download
 ```
 
 Downloads all NuGet packages of the newest build.
+It takes the newest build with -Latest.
+It keeps only the -Kind NuGet packages.
+It downloads the files with -Download.
+It keeps downloads under the default -Path.
 
 ### EXAMPLE 3
 ```
-Get-PpacFinOpsAsset -Build "10.0.49" -Kind DeveloperFile | Where-Object Asset -eq 'SystemMetadata' | Get-PpacFinOpsAsset -Download
+Get-PpacFinOpsAsset -Build "10.0.49" -Kind DeveloperFile | Where-Object { $_.Asset -eq 'SystemMetadata' } | Get-PpacFinOpsAsset -Download
 ```
 
 Downloads the system metadata of that track.
+It selects the track with -Build.
+It keeps only the -Kind DeveloperFile files.
+It filters to the SystemMetadata asset.
+It downloads the files with -Download.
+It keeps downloads under the default -Path.
 
 ### EXAMPLE 4
 ```
@@ -51,6 +70,10 @@ Get-PpacFinOpsAsset -Build "10.0.2790.46" -Asset Vhd -Download
 ```
 
 Downloads the VHD image parts.
+It selects the version with -Build.
+It keeps only -Asset Vhd.
+It downloads the files with -Download.
+It keeps downloads under the default -Path.
 
 ### EXAMPLE 5
 ```
@@ -58,6 +81,11 @@ Get-PpacFinOpsAsset -Build "10.0.2790.46" -Kind NuGet -Download -OutputPath "C:\
 ```
 
 Downloads NuGet files, extracting under C:\tmp\D365.
+It selects the version with -Build.
+It keeps only the -Kind NuGet packages.
+It downloads the files with -Download.
+It extracts under -OutputPath C:\tmp\D365.
+It keeps downloads under the default -Path.
 
 ### EXAMPLE 6
 ```
@@ -65,16 +93,30 @@ Get-PpacFinOpsAsset -Build "10.0.2790.46" -AsExcelOutput
 ```
 
 Resolves download URLs for that build into an Excel file.
+It selects the version with -Build.
+It writes an Excel file with -AsExcelOutput.
+It keeps downloads under the default -Path.
+
+### EXAMPLE 7
+```
+Get-PpacFinOpsAsset -EnvironmentId "es-ude-motz-01"
+```
+
+Resolves download URLs for the provisioned build of that environment.
+It uses the environment build with -EnvironmentId.
+It keeps downloads under the default -Path.
 
 ## PARAMETERS
 
 ### -AppVersion
-Track to download as version, track or full build.
+Track selector.
 Omitted: from -Build, else newest.
+
+ByBuild set; excludes -EnvironmentId.
 
 ```yaml
 Type: String
-Parameter Sets: (All)
+Parameter Sets: ByBuild
 Aliases:
 
 Required: False
@@ -85,12 +127,14 @@ Accept wildcard characters: False
 ```
 
 ### -Build
-Full build, track or short form to download.
-Omitted: newest build of the track.
+Full build, track or short form.
+Omitted: newest.
+
+ByBuild set; excludes -EnvironmentId.
 
 ```yaml
 Type: String
-Parameter Sets: (All)
+Parameter Sets: ByBuild
 Aliases:
 
 Required: False
@@ -182,15 +226,16 @@ Accept wildcard characters: False
 ```
 
 ### -EnvironmentId
-Environment for the auth context only.
-Omitted: first FinOps environment is used.
+Build source and auth context.
+
+ByEnvironment set; excludes -Build and -AppVersion.
 
 ```yaml
 Type: String
-Parameter Sets: (All)
+Parameter Sets: ByEnvironment
 Aliases: PpacEnvId
 
-Required: False
+Required: True
 Position: 6
 Default value: None
 Accept pipeline input: True (ByPropertyName)
