@@ -1,7 +1,7 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
 schema: 2.0.0
 ---
 
@@ -21,9 +21,9 @@ Get-PpacFinOpsAsset [[-AppVersion] <String>] [[-Build] <String>] [[-Asset] <Stri
 
 ### ByEnvironment
 ```
-Get-PpacFinOpsAsset [[-Asset] <String[]>] [[-Kind] <String>] [-Download] [[-Path] <String>] [-Force]
- [-EnvironmentId] <String> [[-OutputPath] <String>] [-AsExcelOutput] [-ProgressAction <ActionPreference>]
- [<CommonParameters>]
+Get-PpacFinOpsAsset [[-AppVersion] <String>] [[-Build] <String>] [[-Asset] <String[]>] [[-Kind] <String>]
+ [-Download] [[-Path] <String>] [-Force] [-EnvironmentId] <String> [[-OutputPath] <String>] [-AsExcelOutput]
+ [-ProgressAction <ActionPreference>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -106,17 +106,25 @@ Resolves download URLs for the provisioned build of that environment.
 It uses the environment build with -EnvironmentId.
 It keeps downloads under the default -Path.
 
+### EXAMPLE 8
+```
+Get-PpacFinOpsAsset -EnvironmentId "es-ude-motz-01" -Build "10.0.2790.46"
+```
+
+Resolves download URLs for the specified build using that environment for authentication.
+It selects the version with -Build.
+It authenticates with -EnvironmentId.
+It keeps downloads under the default -Path.
+
 ## PARAMETERS
 
 ### -AppVersion
 Track selector.
 Omitted: from -Build, else newest.
 
-ByBuild set; excludes -EnvironmentId.
-
 ```yaml
 Type: String
-Parameter Sets: ByBuild
+Parameter Sets: (All)
 Aliases:
 
 Required: False
@@ -127,14 +135,12 @@ Accept wildcard characters: False
 ```
 
 ### -Build
-Full build, track or short form.
-Omitted: newest.
-
-ByBuild set; excludes -EnvironmentId.
+Full build or track.
+Uses newest when no environment is selected.
 
 ```yaml
 Type: String
-Parameter Sets: ByBuild
+Parameter Sets: (All)
 Aliases:
 
 Required: False
@@ -158,7 +164,7 @@ Required: False
 Position: 3
 Default value: *
 Accept pipeline input: True (ByPropertyName)
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -Kind
@@ -175,7 +181,7 @@ Required: False
 Position: 4
 Default value: *
 Accept pipeline input: True (ByPropertyName)
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -Download
@@ -226,9 +232,8 @@ Accept wildcard characters: False
 ```
 
 ### -EnvironmentId
-Build source and auth context.
-
-ByEnvironment set; excludes -Build and -AppVersion.
+Authentication environment.
+Without a build or track, uses its provisioned build.
 
 ```yaml
 Type: String
@@ -280,7 +285,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### D365Bap.Tools.PpacFinOpsAsset[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

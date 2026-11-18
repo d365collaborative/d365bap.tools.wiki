@@ -1,14 +1,15 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
 schema: 2.0.0
 ---
 
 # Get-FscmUser
 
 ## SYNOPSIS
-Get information about Finance and Operations users in a given environment.
+Get records from a Finance and Operations environment.
 
 ## SYNTAX
 
@@ -18,53 +19,52 @@ Get-FscmUser [-EnvironmentId] <String> [[-User] <String>] [-IncludeMicrosoftAcco
 ```
 
 ## DESCRIPTION
-This cmdlet retrieves information about Finance and Operations users in a given environment.
-It allows filtering by user name or ID, including or excluding Microsoft accounts, and exporting the results to Excel.
+Reads the SystemUsers endpoint and returns one object per record.
+Each row carries identifiers and contact details.
 
 ## EXAMPLES
 
 ### EXAMPLE 1
 ```
-Get-FscmUser -EnvironmentId "ContosoEnv" -User "john.doe"
+Get-FscmUser -EnvironmentId "ContosoEnv" -User "Admin"
 ```
 
-This command retrieves the Finance and Operations user with the user name "john.doe" from the environment "ContosoEnv" and displays their information in the console.
+Finds one record by exact value.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -User "Admin" to match one record.
 
 ### EXAMPLE 2
 ```
-Get-FscmUser -EnvironmentId "ContosoEnv" -User "*john*"
+Get-FscmUser -EnvironmentId "ContosoEnv" -User "*admin*"
 ```
 
-This command retrieves all Finance and Operations users with user names, user IDs or UPNs matching "*john*" from the environment "ContosoEnv" and displays their information in the console.
+Finds records with a wildcard filter.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -User "*admin*" to match many records.
 
 ### EXAMPLE 3
-```
-Get-FscmUser -EnvironmentId "ContosoEnv" -User "john@contoso.com"
-```
-
-This command retrieves the Finance and Operations user with the UPN "john@contoso.com" from the environment "ContosoEnv" and displays their information in the console.
-
-### EXAMPLE 4
 ```
 Get-FscmUser -EnvironmentId "ContosoEnv" -IncludeMicrosoftAccounts
 ```
 
-This command retrieves all Finance and Operations users, including Microsoft accounts, from the environment "ContosoEnv" and displays their information in the console.
+Lists every record including vendor accounts.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -IncludeMicrosoftAccounts to include vendor accounts.
 
-### EXAMPLE 5
+### EXAMPLE 4
 ```
 Get-FscmUser -EnvironmentId "ContosoEnv" -IncludeMicrosoftAccounts -AsExcelOutput
 ```
 
-This command retrieves all Finance and Operations users, including Microsoft accounts, from the environment "ContosoEnv".
-It will export the information to an Excel file.
+Exports every record to an Excel workbook.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -IncludeMicrosoftAccounts to include vendor accounts.
+It uses -AsExcelOutput to write the rows to a workbook.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The ID of the environment to retrieve users from.
-
-Can be either the environment name, the environment GUID (PPAC) or the LCS environment ID.
+Environment name, environment GUID (PPAC), or LCS environment ID.
 
 ```yaml
 Type: String
@@ -79,11 +79,9 @@ Accept wildcard characters: False
 ```
 
 ### -User
-The name or ID of the user to filter the users by.
+Filter on identifier or value.
 
-Can be either the user name, user ID or user principal name (UPN).
-
-Supports wildcard characters for flexible matching.
+Default: *
 
 ```yaml
 Type: String
@@ -94,14 +92,11 @@ Required: False
 Position: 2
 Default value: *
 Accept pipeline input: False
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -IncludeMicrosoftAccounts
-Instructs the cmdlet to include Microsoft accounts in the results.
-By default, Microsoft accounts are excluded.
-
-Microsoft accounts typically have aliases (UPNs) ending with domains like @dynamics.com, @microsoft.com, @onmicrosoft.com, @devtesttie.ccsctp.net or @capintegration01.onmicrosoft.com.
+Includes accounts hosted by the vendor.
 
 ```yaml
 Type: SwitchParameter
@@ -116,7 +111,7 @@ Accept wildcard characters: False
 ```
 
 ### -AsExcelOutput
-Instructs the cmdlet to export the retrieved user information to an Excel file.
+Exports the retrieved metadata to an Excel workbook.
 
 ```yaml
 Type: SwitchParameter
@@ -137,7 +132,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### D365Bap.Tools.FscmUser[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

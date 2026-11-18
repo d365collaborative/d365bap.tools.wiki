@@ -1,14 +1,15 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
 schema: 2.0.0
 ---
 
 # Get-BapTenant
 
 ## SYNOPSIS
-Retrieves information about the available azure tenant.
+Retrieves the available Azure tenants.
 
 ## SYNTAX
 
@@ -30,7 +31,8 @@ Get-BapTenant [-Upn <String>] [-TenantId <String>] [-AsHashTable] [-ProgressActi
 ```
 
 ## DESCRIPTION
-This function retrieves information about the available azure tenants based on cached credentials in the local Azure context (Az PowerShell context or Azure CLI, depending on the auth provider set with Set-BapToolsAuthProvider).
+Reads the tenant and account pairs from the local Azure context cache.
+The auth provider set with Set-BapToolsAuthProvider selects Azure CLI or Az.Accounts data, and cached profile files are used when the provider call fails.
 
 ## EXAMPLES
 
@@ -39,65 +41,53 @@ This function retrieves information about the available azure tenants based on c
 Get-BapTenant
 ```
 
-This will retrieve all available tenants based on cached Azure PowerShell credentials.
+Lists the cached Azure tenants.
+It uses the default -Upn * for all accounts.
+It uses the default -TenantId * for all tenants.
 
 ### EXAMPLE 2
 ```
 Get-BapTenant -Upn "alex@contoso.com"
 ```
 
-This will retrieve the tenant information for the specified UPN.
-It will only return results where the UPN matches "alex@contoso.com".
+Filters the cached tenants for one account.
+It filters on -Upn alex@contoso.com.
+It uses the default -TenantId * for all tenants.
 
 ### EXAMPLE 3
 ```
 Get-BapTenant -TenantId "12345678-90ab-cdef-1234-567890abcdef"
 ```
 
-This will retrieve the tenant information for the specified Tenant ID.
-It will only return results where the Tenant ID matches "12345678-90ab-cdef-1234-567890abcdef".
+Filters the cached tenants for one tenant ID.
+It filters on -TenantId 12345678-90ab-cdef-1234-567890abcdef.
+It uses the default -Upn * for all accounts.
 
 ### EXAMPLE 4
 ```
 Get-BapTenant -AsExcelOutput
 ```
 
-This will export the retrieved tenant information to an Excel file.
+Exports the cached tenants to an Excel file.
+It uses -AsExcelOutput to write the Get-BapTenant worksheet.
+It uses the default -Upn * for all accounts.
 
 ### EXAMPLE 5
 ```
 Get-BapTenant -AsHashTable
 ```
 
-This will export the retrieved tenant information to a hashtable.
+Returns the cached tenants as a hashtable.
+It uses -AsHashTable to convert the results to a hashtable.
+It uses the default -TenantId * for all tenants.
 
 ## PARAMETERS
 
 ### -Upn
-Specifies the User Principal Name (UPN) of the user account to filter the results.
+Specifies the User Principal Name (UPN) to match.
+Supports wildcards.
 
-Supports wildcard patterns.
-
-Defaults to "*" which means all UPNs.
-
-```yaml
-Type: String
-Parameter Sets: (All)
-Aliases: Username, User, Login
-
-Required: False
-Position: Named
-Default value: *
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -TenantId
-Specifies the Tenant ID to filter the results.
-
-Supports wildcard patterns.
-
-Defaults to "*" which means all Tenant IDs.
+Default: * (all UPNs)
 
 ```yaml
 Type: String
@@ -108,11 +98,29 @@ Required: False
 Position: Named
 Default value: *
 Accept pipeline input: False
-Accept wildcard characters: False
+Accept wildcard characters: True
+```
+
+### -TenantId
+Specifies the tenant ID to match.
+Supports wildcards.
+
+Default: * (all tenants)
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: *
+Accept pipeline input: False
+Accept wildcard characters: True
 ```
 
 ### -AsExcelOutput
-Instructs the function to export the results to an Excel file.
+Exports the results to an Excel file instead of the console.
 
 ```yaml
 Type: SwitchParameter
@@ -127,7 +135,7 @@ Accept wildcard characters: False
 ```
 
 ### -AsHashTable
-Instructs the function to export the results to a hashtable.
+Returns the results as a hashtable instead of objects.
 
 ```yaml
 Type: SwitchParameter
@@ -148,7 +156,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### D365Bap.Tools.TenantCredential[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

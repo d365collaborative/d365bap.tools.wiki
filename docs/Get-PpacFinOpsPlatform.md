@@ -1,7 +1,7 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
 schema: 2.0.0
 ---
 
@@ -13,8 +13,8 @@ Resolves the platform version of a build.
 ## SYNTAX
 
 ```
-Get-PpacFinOpsPlatform [[-AppVersion] <String>] [[-Build] <String>] [[-EnvironmentId] <String>]
- [-AsExcelOutput] [-ProgressAction <ActionPreference>] [<CommonParameters>]
+Get-PpacFinOpsPlatform [[-AppVersion] <String>] [[-Build] <String>] [[-PlatformVersion] <String>]
+ [[-EnvironmentId] <String>] [-AsExcelOutput] [-ProgressAction <ActionPreference>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -27,28 +27,38 @@ Queries the developer tools service for the platform version of one application 
 Get-PpacFinOpsPlatform -AppVersion "10.0.49"
 ```
 
-Shows the platform version of the newest 10.0.49 build.
+Shows the platform of the newest 10.0.49 build.
+It uses -AppVersion "10.0.49" to choose the track.
+It uses -EnvironmentId when omitted for the first FinOps environment.
 
 ### EXAMPLE 2
 ```
 Get-PpacFinOpsPlatform -Build "10.0.2790.46"
 ```
 
-Shows the platform version of that build.
+Shows the platform of that build.
+It uses -Build "10.0.2790.46" to select the build.
+It uses -EnvironmentId when omitted for the first FinOps environment.
 
 ### EXAMPLE 3
 ```
-Get-PpacFinOpsBuild -Latest | Get-PpacFinOpsPlatform
+Get-PpacFinOpsPlatform -AppVersion "10.0.49" -PlatformVersion "7.0.8199.*"
 ```
 
-Shows the platform version of the newest build.
+Shows builds on 10.0.49 with a matching platform.
+It uses -AppVersion "10.0.49" to choose the track.
+It uses -PlatformVersion "7.0.8199.*" to filter platforms.
+It uses -EnvironmentId when omitted for the first FinOps environment.
 
 ### EXAMPLE 4
 ```
 Get-PpacFinOpsPlatform -Build "10.0.2790.46" -AsExcelOutput
 ```
 
-Shows the platform version of that build into an Excel file.
+Shows the platform of that build in an Excel file.
+It uses -Build "10.0.2790.46" to select the build.
+It writes an Excel file with -AsExcelOutput.
+It uses -EnvironmentId when omitted for the first FinOps environment.
 
 ## PARAMETERS
 
@@ -84,6 +94,24 @@ Accept pipeline input: True (ByPropertyName, ByValue)
 Accept wildcard characters: False
 ```
 
+### -PlatformVersion
+Platform filter with wildcards.
+Omitted: all platforms.
+
+Default: "*".
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 3
+Default value: *
+Accept pipeline input: True (ByPropertyName)
+Accept wildcard characters: True
+```
+
 ### -EnvironmentId
 Environment for the auth context only.
 Omitted: first FinOps environment is used.
@@ -94,7 +122,7 @@ Parameter Sets: (All)
 Aliases: PpacEnvId
 
 Required: False
-Position: 3
+Position: 4
 Default value: None
 Accept pipeline input: True (ByPropertyName)
 Accept wildcard characters: False
@@ -122,7 +150,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### D365Bap.Tools.PpacFinOpsPlatform[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

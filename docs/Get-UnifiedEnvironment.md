@@ -1,7 +1,7 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://github.com/d365collaborative/d365bap.tools/wiki/AOS-Capacity-Math
 schema: 2.0.0
 ---
 
@@ -63,8 +63,9 @@ It applies -EnvironmentId to match name, GUID, or LCS ID.
 Get-UnifiedEnvironment -SkipVersionDetails
 ```
 
-It will retrieve all environments without version details.
-It applies -SkipVersionDetails to skip the version lookup.
+It will retrieve the same output as without the parameter.
+It applies -SkipVersionDetails, which is deprecated and ignored.
+It will be removed on 2027-03-31.
 
 ### EXAMPLE 4
 ```
@@ -107,11 +108,12 @@ Required: False
 Position: Named
 Default value: *
 Accept pipeline input: False
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -SkipVersionDetails
-Skips the per-environment version lookup for faster results.
+Deprecated and ignored; will be removed on 2027-03-31.
+Version details are always included.
 
 ```yaml
 Type: SwitchParameter
@@ -177,7 +179,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### D365Bap.Tools.UdeEnvironment[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

@@ -1,14 +1,14 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://github.com/d365collaborative/d365bap.tools/wiki/AOS-Capacity-Math
 schema: 2.0.0
 ---
 
 # Get-PpeOdata
 
 ## SYNOPSIS
-Query an OData entity from a Power Platform / Dataverse environment.
+Queries a Dataverse OData entity from Power Platform.
 
 ## SYNTAX
 
@@ -25,9 +25,10 @@ Get-PpeOdata -EnvironmentId <String> -Entity <String> [-ODataQuery <String>] [-T
 ```
 
 ## DESCRIPTION
-Invokes a GET request against the Dataverse Web API OData endpoint for the specified entity, handling authentication, optional query filters, and automatic pagination via nextLink traversal.
-
-Includes built-in retry logic for 429 (Too Many Requests) responses.
+Sends a GET request to the Dataverse Web API OData endpoint and returns the
+matching records.
+Handles authentication, query filters, nextLink pagination,
+and automatic retries for throttled requests.
 
 ## EXAMPLES
 
@@ -36,42 +37,55 @@ Includes built-in retry logic for 429 (Too Many Requests) responses.
 Get-PpeOdata -EnvironmentId "ContosoEnv" -Entity "accounts"
 ```
 
-This command retrieves all records from the accounts entity in the environment "ContosoEnv".
+Retrieves every record from one OData entity.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Entity to select the "accounts" entity set.
 
 ### EXAMPLE 2
 ```
 Get-PpeOdata -EnvironmentId "ContosoEnv" -Entity "systemusers" -ODataQuery "`$filter=isdisabled eq false&`$select=fullname,systemuserid"
 ```
 
-This command retrieves all enabled system users, returning only the fullname and systemuserid fields.
+Retrieves only enabled system users with two selected fields.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Entity to select the "systemusers" entity set.
+It uses -ODataQuery to send the filter and select expressions.
 
 ### EXAMPLE 3
 ```
 Get-PpeOdata -EnvironmentId "ContosoEnv" -Entity "accounts" -TraverseNextLink
 ```
 
-This command retrieves all records from the accounts entity, following pagination links until all pages are returned.
+Follows pagination links until every page is returned.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Entity to select the "accounts" entity set.
+It uses -TraverseNextLink to request all pages.
 
 ### EXAMPLE 4
 ```
 Get-PpeOdata -EnvironmentId "ContosoEnv" -Entity "accounts" -TraverseNextLink -ThrottleSeed 3
 ```
 
-This command retrieves all pages from the accounts entity, pausing between 1 and 3 seconds between each page request to reduce the risk of throttling.
+Pauses between pages to reduce the risk of throttling.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Entity to select the "accounts" entity set.
+It uses -TraverseNextLink to request all pages.
+It uses -ThrottleSeed 3 to wait up to three seconds between pages.
 
 ### EXAMPLE 5
 ```
 Get-PpeOdata -EnvironmentId "ContosoEnv" -Entity "accounts" -AsExcelOutput
 ```
 
-This command retrieves all records from the accounts entity in the environment "ContosoEnv" and exports the results to an Excel file.
+Exports every retrieved record to an Excel file.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Entity to select the "accounts" entity set.
+It uses -AsExcelOutput to write the records to a workbook.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The ID of the environment to query.
-
-Can be either the environment name or the environment GUID (PPAC).
+Environment name or environment GUID (PPAC).
 
 ```yaml
 Type: String
@@ -86,7 +100,7 @@ Accept wildcard characters: False
 ```
 
 ### -Entity
-The OData entity (plural name) to query, e.g.
+The OData entity collection name to query, e.g.
 "accounts" or "systemusers".
 
 ```yaml
@@ -102,10 +116,8 @@ Accept wildcard characters: False
 ```
 
 ### -ODataQuery
-An optional OData query string to append to the request, e.g.
-"\`$filter=statecode eq 0&\`$select=name,accountid".
-
-Do not include the leading "?".
+Optional query string without the leading "?", e.g.
+'$filter=statecode eq 0'.
 
 ```yaml
 Type: String
@@ -120,9 +132,7 @@ Accept wildcard characters: False
 ```
 
 ### -TraverseNextLink
-Instructs the cmdlet to follow "@odata.nextLink" pagination and accumulate all pages into the result.
-
-Must be used together with the NextLink parameter set.
+Follows "@odata.nextLink" pagination and accumulates every page in the result.
 
 ```yaml
 Type: SwitchParameter
@@ -137,9 +147,7 @@ Accept wildcard characters: False
 ```
 
 ### -ThrottleSeed
-When specified, introduces a random delay between 1 and ThrottleSeed seconds after each page request to reduce throttling risk.
-
-Only valid when TraverseNextLink is also specified.
+Random delay in seconds, between 1 and this value, after each page request.
 
 ```yaml
 Type: Int32
@@ -154,7 +162,7 @@ Accept wildcard characters: False
 ```
 
 ### -AsExcelOutput
-Instructs the cmdlet to export the retrieved records to an Excel file.
+Exports the retrieved records to an Excel file instead of the pipeline.
 
 ```yaml
 Type: SwitchParameter
@@ -175,7 +183,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### System.Management.Automation.PSObject[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

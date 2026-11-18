@@ -1,14 +1,15 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
 schema: 2.0.0
 ---
 
 # Get-FscmSecurityRoleMember
 
 ## SYNOPSIS
-Get information about Finance and Operations security role members in a given environment.
+Get security role members from a Finance and Operations environment.
 
 ## SYNTAX
 
@@ -18,8 +19,8 @@ Get-FscmSecurityRoleMember [-EnvironmentId] <String> [-Role] <String> [[-User] <
 ```
 
 ## DESCRIPTION
-This cmdlet retrieves information about Finance and Operations security role members in a given environment.
-It allows filtering by role name or ID, user name or ID, and exporting the results to Excel.
+Reads membership endpoints and returns one object per assignment.
+Each row carries identifiers and contact details.
 
 ## EXAMPLES
 
@@ -28,30 +29,34 @@ It allows filtering by role name or ID, user name or ID, and exporting the resul
 Get-FscmSecurityRoleMember -EnvironmentId "ContosoEnv" -Role "System Administrator"
 ```
 
-This command retrieves the members of the Finance and Operations security role with the name "System Administrator" from the environment "ContosoEnv" and displays their information in the console.
+Lists members of one role.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Role "System Administrator" to pick the role.
 
 ### EXAMPLE 2
 ```
 Get-FscmSecurityRoleMember -EnvironmentId "ContosoEnv" -Role "-SYSADMIN-" -User "*john*"
 ```
 
-This command retrieves the members of the Finance and Operations security role with names matching "-SYSADMIN-" from the environment "ContosoEnv" and filters the members to those with user names, user IDs or UPNs matching "*john*".
-The information is displayed in the console.
+Finds members with a wildcard filter.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Role "-SYSADMIN-" to pick the role.
+It uses -User "*john*" to match many users.
 
 ### EXAMPLE 3
 ```
 Get-FscmSecurityRoleMember -EnvironmentId "ContosoEnv" -Role "System Administrator" -AsExcelOutput
 ```
 
-This command retrieves the members of the Finance and Operations security role with the name "System Administrator" from the environment "ContosoEnv".
-It will export the information to an Excel file.
+Exports members of one role to a workbook.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Role "System Administrator" to pick the role.
+It uses -AsExcelOutput to write the rows to a workbook.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The ID of the environment to retrieve security role members from.
-
-Can be either the environment name, the environment GUID (PPAC) or the LCS environment ID.
+Environment name, environment GUID (PPAC), or LCS environment ID.
 
 ```yaml
 Type: String
@@ -66,14 +71,12 @@ Accept wildcard characters: False
 ```
 
 ### -Role
-The name or ID of the security role to retrieve members from.
-
-Can be either the role name or the role ID.
+Role identifier or role value to select members from.
 
 ```yaml
 Type: String
 Parameter Sets: (All)
-Aliases: Name
+Aliases:
 
 Required: True
 Position: 2
@@ -83,11 +86,9 @@ Accept wildcard characters: False
 ```
 
 ### -User
-The name or ID of the user to filter the security role members by.
+Filter on user identifier or user value.
 
-Can be either the user name, user ID or user principal name (UPN).
-
-Supports wildcard characters for flexible matching.
+Default: *
 
 ```yaml
 Type: String
@@ -98,11 +99,11 @@ Required: False
 Position: 3
 Default value: *
 Accept pipeline input: False
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -AsExcelOutput
-Instructs the cmdlet to export the retrieved security role member information to an Excel file.
+Exports the retrieved metadata to an Excel workbook.
 
 ```yaml
 Type: SwitchParameter
@@ -123,7 +124,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### D365Bap.Tools.FscmUser[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

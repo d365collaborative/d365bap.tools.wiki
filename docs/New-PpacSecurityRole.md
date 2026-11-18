@@ -1,7 +1,7 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://github.com/d365collaborative/d365bap.tools/wiki/AOS-Capacity-Math
 schema: 2.0.0
 ---
 

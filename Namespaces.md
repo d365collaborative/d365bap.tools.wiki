@@ -35,14 +35,14 @@ T
 | [Get-BapEnvironmentOperation](Get-BapEnvironmentOperation) | Get environment life cycle operation info |
 | [Get-BapEnvironmentPowerApp](Get-BapEnvironmentPowerApp) | Get PowerApps from environment |
 | [Get-BapEnvironmentVirtualEntity](Get-BapEnvironmentVirtualEntity) | Get Virtual Entity from environment |
-| [Get-BapTenant](Get-BapTenant) | Retrieves information about the available azure tenant. |
+| [Get-BapTenant](Get-BapTenant) | Retrieves the available Azure tenants. |
 | [Get-BapTenantDetail](Get-BapTenantDetail) | Gets detailed information about a BAP tenant. |
 | [Get-BapToolsAuthProvider](Get-BapToolsAuthProvider) | Gets the token minting provider used by d365bap.tools. |
 | [Invoke-BapEnvironmentInstallD365App](Invoke-BapEnvironmentInstallD365App) | Invoke the installation of a D365 App in a given environment |
 | [Invoke-BapInstallAzCli](Invoke-BapInstallAzCli) | Installs Azure CLI by downloading the MSI from the official Microsoft URL. |
 | [Invoke-BapInstallAzCopy](Invoke-BapInstallAzCopy) | Installs AzCopy by downloading it from the official Microsoft URL. |
 | [Remove-BapTenantDetail](Remove-BapTenantDetail) | Removes tenant details for a specified BAP tenant from the local configuration. |
-| [Set-BapAzCopyPath](Set-BapAzCopyPath) | Sets the path to the AzCopy executable. |
+| [Set-BapAzCopyPath](Set-BapAzCopyPath) | Sets the AzCopy executable location used by the module. |
 | [Set-BapEnvironmentLinkEnterprisePolicy](Set-BapEnvironmentLinkEnterprisePolicy) | Set the link between Dataverse and the Enterprise Policy |
 | [Set-BapEnvironmentVirtualEntity](Set-BapEnvironmentVirtualEntity) | Set Virtual Entity configuration in environment |
 | [Set-BapTenantDetail](Set-BapTenantDetail) | Sets the details for a specific tenant. |
@@ -63,6 +63,12 @@ This is for all the things that one would normal do from the [PPAC portal](https
 | --- | --- |
 | [Add-PpacAdminManagementApplication](Add-PpacAdminManagementApplication) | Add application to the list of admin management applications in Power Platform Admin Center (PPAC). |
 | [Add-PpacApplicationUser](Add-PpacApplicationUser) | Add application user to Power Platform environment. |
+| [Add-PpacEnvironmentAcpPolicyAssignment](Add-PpacEnvironmentAcpPolicyAssignment) | Assign an ACP policy to an environment. |
+| [Add-PpacEnvironmentGroupAcpPolicyAssignment](Add-PpacEnvironmentGroupAcpPolicyAssignment) | Assign an ACP policy to an environment group. |
+| [Add-PpacEnvironmentGroupRbacRoleMember](Add-PpacEnvironmentGroupRbacRoleMember) | Add an environment group RBAC member. |
+| [Add-PpacEnvironmentGroupRuleBasedPolicyAssignment](Add-PpacEnvironmentGroupRuleBasedPolicyAssignment) | Assign a governance policy to an environment group. |
+| [Add-PpacEnvironmentRbacRoleMember](Add-PpacEnvironmentRbacRoleMember) | Assign an environment RBAC member. |
+| [Add-PpacEnvironmentRuleBasedPolicyAssignment](Add-PpacEnvironmentRuleBasedPolicyAssignment) | Assign a governance policy to an environment. |
 | [Add-PpacRbacRoleMember](Add-PpacRbacRoleMember) | Add a service principal as a member of a PPAC RBAC role in a specific scope. |
 | [Add-PpacSecurityRoleMember](Add-PpacSecurityRoleMember) | Enables assignment of a user to a security role in the Power Platform environment. |
 | [Add-PpacTeamOnSecurityGroup](Add-PpacTeamOnSecurityGroup) | Enables assignment of a Microsoft Entra ID security group as a team in the Power Platform environment. |
@@ -75,31 +81,63 @@ This is for all the things that one would normal do from the [PPAC portal](https
 | [Get-PpacD365Properties](Get-PpacD365Properties) | Get Finance and Operations properties for the environment. |
 | [Get-PpacD365Version](Get-PpacD365Version) | Get D365 Finance and Operations versions for the environment. |
 | [Get-PpacDeployLocation](Get-PpacDeployLocation) | Get the available deployment locations for Power Platform environments. |
+| [Get-PpacEnvironment](Get-PpacEnvironment) | Retrieves environments through the Power Platform API. |
+| [Get-PpacEnvironmentAcpPolicy](Get-PpacEnvironmentAcpPolicy) | List ACP policies for an environment. |
+| [Get-PpacEnvironmentConnection](Get-PpacEnvironmentConnection) | List maker connections in a Power Platform environment. |
+| [Get-PpacEnvironmentConnector](Get-PpacEnvironmentConnector) | List connectors in a Power Platform environment. |
+| [Get-PpacEnvironmentDlpPolicy](Get-PpacEnvironmentDlpPolicy) | List classic DLP policies for an environment. |
 | [Get-PpacEnvironmentGroup](Get-PpacEnvironmentGroup) | Retrieves Power Platform environment groups. |
+| [Get-PpacEnvironmentGroupAcpPolicy](Get-PpacEnvironmentGroupAcpPolicy) | List ACP policies for an environment group. |
+| [Get-PpacEnvironmentGroupRbacRoleMember](Get-PpacEnvironmentGroupRbacRoleMember) | List environment group RBAC assignments. |
+| [Get-PpacEnvironmentGroupRuleBasedPolicy](Get-PpacEnvironmentGroupRuleBasedPolicy) | List governance policies for an environment group. |
+| [Get-PpacEnvironmentRbacRoleAssignment](Get-PpacEnvironmentRbacRoleAssignment) | Search environment RBAC role assignments through the Power Platform API. |
+| [Get-PpacEnvironmentRbacRoleMember](Get-PpacEnvironmentRbacRoleMember) | List environment RBAC assignments. |
+| [Get-PpacEnvironmentRuleBasedPolicy](Get-PpacEnvironmentRuleBasedPolicy) | List governance policies for an environment. |
 | [Get-PpacFinOpsAsset](Get-PpacFinOpsAsset) | Downloads FinOps assets for any build. |
 | [Get-PpacFinOpsBuild](Get-PpacFinOpsBuild) | Lists quality updates for a FinOps track. |
 | [Get-PpacFinOpsPlatform](Get-PpacFinOpsPlatform) | Resolves the platform version of a build. |
 | [Get-PpacFinOpsVersion](Get-PpacFinOpsVersion) | Lists all published FinOps versions. |
-| [Get-PpacRbacRole](Get-PpacRbacRole) | Get PPAC RBAC roles available in the tenant. |
+| [Get-PpacRbacRole](Get-PpacRbacRole) | List Power Platform RBAC role definitions in the tenant. |
+| [Get-PpacRbacRoleAssignment](Get-PpacRbacRoleAssignment) | Search tenant RBAC role assignments through the Power Platform API. |
 | [Get-PpacRbacRoleMember](Get-PpacRbacRoleMember) | Get members of PPAC RBAC roles in the tenant. |
 | [Get-PpacSecurityRole](Get-PpacSecurityRole) | Get information about Power Platform security roles in a given environment. |
 | [Get-PpacSecurityRoleMember](Get-PpacSecurityRoleMember) | Get information about Finance and Operations security role members in a given environment. |
 | [Get-PpacSecurityRoleTable](Get-PpacSecurityRoleTable) | Get the tables assigned to a security role in a given environment. |
 | [Get-PpacTable](Get-PpacTable) | Get the tables (entities) from a given environment. |
 | [Get-PpacTeam](Get-PpacTeam) | Get team details from Power Platform environment. |
+| [Get-PpacTenantAcpPolicy](Get-PpacTenantAcpPolicy) | List tenant advanced connector policies. |
+| [Get-PpacTenantCapacity](Get-PpacTenantCapacity) | Get tenant capacity totals. |
+| [Get-PpacTenantConnector](Get-PpacTenantConnector) | List the tenant connector catalog. |
 | [Get-PpacTenantD365App](Get-PpacTenantD365App) | Get Dynamics 365 applications available in the tenant. |
+| [Get-PpacTenantDlpPolicy](Get-PpacTenantDlpPolicy) | List tenant-scoped classic DLP policies. |
+| [Get-PpacTenantEntitlement](Get-PpacTenantEntitlement) | Get tenant licensing entitlements. |
 | [Get-PpacTenantProvisioningDefault](Get-PpacTenantProvisioningDefault) | Get the tenant default provisioning language and currency per location. |
+| [Get-PpacTenantRuleBasedPolicy](Get-PpacTenantRuleBasedPolicy) | List tenant governance rule-based policies. |
 | [Get-PpacUser](Get-PpacUser) | Get information about users in a Power Platform environment. |
 | [Invoke-PpacD365AppInstall](Invoke-PpacD365AppInstall) | Installs or updates D365 applications in the environment. |
 | [Invoke-PpacD365PlatformUpdate](Invoke-PpacD365PlatformUpdate) | Start D365 Platform update. |
 | [Invoke-PpacD365VersionUpdate](Invoke-PpacD365VersionUpdate) | Apply a D365 Finance and Operations version to the environment. |
+| [New-PpacEnvironmentDlpPolicy](New-PpacEnvironmentDlpPolicy) | Create an environment classic DLP policy. |
 | [New-PpacSecurityRole](New-PpacSecurityRole) | Create a new security role in a given environment. |
+| [New-PpacTenantAcpPolicy](New-PpacTenantAcpPolicy) | Create a tenant advanced connector policy. |
+| [New-PpacTenantDlpPolicy](New-PpacTenantDlpPolicy) | Create a tenant classic DLP policy. |
+| [New-PpacTenantRuleBasedPolicy](New-PpacTenantRuleBasedPolicy) | Create a tenant governance rule-based policy. |
+| [Remove-PpacEnvironmentDlpPolicy](Remove-PpacEnvironmentDlpPolicy) | Delete an environment classic DLP policy. |
+| [Remove-PpacEnvironmentGroupRbacRoleMember](Remove-PpacEnvironmentGroupRbacRoleMember) | Remove an environment group RBAC assignment. |
+| [Remove-PpacEnvironmentRbacRoleMember](Remove-PpacEnvironmentRbacRoleMember) | Remove an environment RBAC assignment. |
+| [Remove-PpacRbacRoleMember](Remove-PpacRbacRoleMember) | Remove a PPAC RBAC role assignment from the tenant. |
+| [Remove-PpacTenantAcpPolicyRuleSet](Remove-PpacTenantAcpPolicyRuleSet) | Remove the ACP rule set from a tenant policy. |
+| [Remove-PpacTenantDlpPolicy](Remove-PpacTenantDlpPolicy) | Delete a tenant classic DLP policy. |
+| [Remove-PpacTenantRuleBasedPolicyRuleSet](Remove-PpacTenantRuleBasedPolicyRuleSet) | Remove a rule set from a tenant governance policy. |
 | [Remove-PpacUser](Remove-PpacUser) | Remove a user from a Power Platform environment. |
 | [Set-PpacAdminMode](Set-PpacAdminMode) | Set the admin mode for a Power Platform environment. |
-| [Set-PpacRbacContext](Set-PpacRbacContext) | Authenticate for PPAC RBAC operations by obtaining an access token using user credentials. |
+| [Set-PpacEnvironmentDlpPolicy](Set-PpacEnvironmentDlpPolicy) | Update an environment classic DLP policy. |
 | [Set-PpacSecurityGroup](Set-PpacSecurityGroup) | Set or remove Security Group for a Power Platform environment |
 | [Set-PpacSecurityRoleTable](Set-PpacSecurityRoleTable) | Set the table privileges of a security role in a given environment. |
 | [Set-PpacTeamSecurityRole](Set-PpacTeamSecurityRole) | Set Security Role for a team in a Power Platform environment. |
+| [Set-PpacTenantAcpPolicy](Set-PpacTenantAcpPolicy) | Update a tenant advanced connector policy. |
+| [Set-PpacTenantDlpPolicy](Set-PpacTenantDlpPolicy) | Update a tenant classic DLP policy. |
+| [Set-PpacTenantRuleBasedPolicy](Set-PpacTenantRuleBasedPolicy) | Update a tenant governance rule-based policy. |
 | [Wait-PpacD365Operation](Wait-PpacD365Operation) | Wait for a D365 operation to reach a terminal state. |
 <!-- END-AUTOGENERATED:Ppac -->
 
@@ -117,17 +155,17 @@ This is when one is working directly against the Dynamics 365 ERP environment. H
 | [Add-FscmUser](Add-FscmUser) | Add a user to a Finance and Operations environment and assign them a security role. |
 | [Add-FscmUserFromSecurityGroup](Add-FscmUserFromSecurityGroup) | Enables creation of users from an Entra Security Group in the Dynamics 365 ERP environment. |
 | [Get-FscmDmfEntity](Get-FscmDmfEntity) | Get DMF entity metadata from a Finance and Operations environment. |
-| [Get-FscmEntraApplication](Get-FscmEntraApplication) | Get Entra (AAD) registered applications from a Finance and Operations environment. |
+| [Get-FscmEntraApplication](Get-FscmEntraApplication) | Get Entra registered applications from a Finance and Operations environment. |
 | [Get-FscmEnvironmentVersion](Get-FscmEnvironmentVersion) | Get version numbers from a Finance and Operations environment. |
 | [Get-FscmInstalledModel](Get-FscmInstalledModel) | Get installed models from a Finance and Operations environment. |
-| [Get-FscmOdata](Get-FscmOdata) | Query an OData entity from a Finance and Operations environment. |
+| [Get-FscmOdata](Get-FscmOdata) | Queries a Finance and Operations OData entity. |
 | [Get-FscmOdataAction](Get-FscmOdataAction) | Get OData action metadata from a Finance and Operations environment. |
 | [Get-FscmOdataEntity](Get-FscmOdataEntity) | Get OData entity metadata from a Finance and Operations environment. |
 | [Get-FscmOdataToken](Get-FscmOdataToken) | Get an OData access token for a Finance and Operations environment. |
 | [Get-FscmRestService](Get-FscmRestService) | Get REST service metadata from a Finance and Operations environment. |
-| [Get-FscmSecurityRole](Get-FscmSecurityRole) | Get information about Finance and Operations security roles in a given environment. |
-| [Get-FscmSecurityRoleMember](Get-FscmSecurityRoleMember) | Get information about Finance and Operations security role members in a given environment. |
-| [Get-FscmUser](Get-FscmUser) | Get information about Finance and Operations users in a given environment. |
+| [Get-FscmSecurityRole](Get-FscmSecurityRole) | Get security roles from a Finance and Operations environment. |
+| [Get-FscmSecurityRoleMember](Get-FscmSecurityRoleMember) | Get security role members from a Finance and Operations environment. |
+| [Get-FscmUser](Get-FscmUser) | Get records from a Finance and Operations environment. |
 | [Invoke-FscmDmfEntityMetadataRefresh](Invoke-FscmDmfEntityMetadataRefresh) | Refresh all Data Management Framework entity metadata in a Finance and Operations environment. |
 | [Invoke-FscmOdataAction](Invoke-FscmOdataAction) | Invokes an OData action in Finance and Supply Chain Management (FSCM). |
 | [Invoke-FscmRestService](Invoke-FscmRestService) | Invokes a REST service operation in Finance and Supply Chain Management (FSCM). |
@@ -147,7 +185,7 @@ This is when one is working with concepts that one would normally do via the [ma
 | [Add-PpePublisher](Add-PpePublisher) | Add a publisher to a Power Platform environment. |
 | [Add-PpeSolution](Add-PpeSolution) | Add a solution to a Power Platform environment. |
 | [Get-PpeCustomApi](Get-PpeCustomApi) | Get custom APIs from a Power Platform / Dataverse environment. |
-| [Get-PpeOdata](Get-PpeOdata) | Query an OData entity from a Power Platform / Dataverse environment. |
+| [Get-PpeOdata](Get-PpeOdata) | Queries a Dataverse OData entity from Power Platform. |
 | [Get-PpeOdataEntity](Get-PpeOdataEntity) | Get OData entity metadata from a Power Platform / Dataverse environment. |
 | [Get-PpePublisher](Get-PpePublisher) | Get publishers from Power Platform environment. |
 | [Get-PpeSolution](Get-PpeSolution) | Get solutions from Power Platform environment. |
@@ -172,19 +210,21 @@ This is when one is working, either as a developer against an Ude environment or
 | [Confirm-UdeVs2022Installation](Confirm-UdeVs2022Installation) | Confirms the installation of Visual Studio 2022. |
 | [Export-UdeModelLabel](Export-UdeModelLabel) | Exports UDE model label files from PackagesLocalDirectory |
 | [Get-UdeConfig](Get-UdeConfig) | Gets UDE configuration information. |
-| [Get-UdeConnection](Get-UdeConnection) | Retrieves the UDE connection information. |
+| [Get-UdeConnection](Get-UdeConnection) | Gets the active UDE connection details from the CRM Developer Toolkit. |
 | [Get-UdeCredentialCache](Get-UdeCredentialCache) | Gets UDE credential cache information. |
-| [Get-UdeDbJit](Get-UdeDbJit) | Gets UDE database JIT access information for a specified environment. |
+| [Get-UdeDbJit](Get-UdeDbJit) | Requests temporary SQL credentials for one unified environment. |
 | [Get-UdeDbJitCache](Get-UdeDbJitCache) | Retrieves UDE database JIT access credentials from the local cache. |
 | [Get-UdeDeveloperFile](Get-UdeDeveloperFile) | Gets UDE developer files for a specified environment. |
 | [Get-UdeEnvironment](Get-UdeEnvironment) | Gets UDE environment details. |
 | [Get-UdeEnvironmentModel](Get-UdeEnvironmentModel) | Get UDE environment models. |
 | [Get-UdeNuget](Get-UdeNuget) | Gets UDE NuGet packages. |
 | [Get-UdePackageLocalDirectory](Get-UdePackageLocalDirectory) | Gets local UDE PackagesLocalDirectory paths |
+| [Get-UdePackageModel](Get-UdePackageModel) | Gets local UDE package models |
 | [Get-UdeVsPackageDeploy](Get-UdeVsPackageDeploy) | Get UDE VS package deploys. |
 | [Get-UdeVsPowerPlatformExtensionHistory](Get-UdeVsPowerPlatformExtensionHistory) | Get UDE VS Power Platform extension history. |
 | [Get-UdeXrefDb](Get-UdeXrefDb) | Gets UDE cross-reference databases. |
-| [Invoke-UdeDbQuery](Invoke-UdeDbQuery) | Invokes a SQL query against a UDE database using cached JIT access credentials. |
+| [Install-UdeModel](Install-UdeModel) | Installs or exports UDE models from a package. |
+| [Invoke-UdeDbQuery](Invoke-UdeDbQuery) | Invokes a SQL query against a UDE database using JIT access credentials. |
 | [Remove-UdeEnvironmentModel](Remove-UdeEnvironmentModel) | Remove models from a unified environment. |
 | [Set-UdeConfig](Set-UdeConfig) | Sets UDE configuration for a specific environment. |
 | [Set-UdeDbJitCache](Set-UdeDbJitCache) | Sets UDE database JIT access credentials in the local cache. |

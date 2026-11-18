@@ -1,14 +1,14 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
 schema: 2.0.0
 ---
 
 # Get-PpacRbacRole
 
 ## SYNOPSIS
-Get PPAC RBAC roles available in the tenant.
+List Power Platform RBAC role definitions in the tenant.
 
 ## SYNTAX
 
@@ -17,8 +17,11 @@ Get-PpacRbacRole [[-Role] <String>] [-AsExcelOutput] [-ProgressAction <ActionPre
 ```
 
 ## DESCRIPTION
-Gets PPAC RBAC roles available in the tenant.
-This command is used to retrieve the list of available PPAC RBAC roles, which can then be used for role assignments in Power Platform.
+Retrieves the Power Platform RBAC definitions through the Power
+Platform API.
+
+Each row identifies the definition, the scopes it can be assigned
+at, and the permissions it grants.
 
 ## EXAMPLES
 
@@ -27,23 +30,26 @@ This command is used to retrieve the list of available PPAC RBAC roles, which ca
 Get-PpacRbacRole -Role "Power Platform *"
 ```
 
-This command retrieves all PPAC RBAC roles with names starting with "Power Platform".
+Lists roles with a matching name.
+It uses -Role to filter on role id, name, or description and defaults to *.
 
 ### EXAMPLE 2
 ```
 Get-PpacRbacRole -Role "*admin*" -AsExcelOutput
 ```
 
-This command retrieves all PPAC RBAC roles with names or descriptions containing "admin".
-The results will be exported to an Excel file instead of being displayed in the console.
+Exports matching roles to an Excel workbook.
+It uses -Role to filter on role id, name, or description and defaults to *.
+It uses -AsExcelOutput to write an Excel file.
 
 ## PARAMETERS
 
 ### -Role
-The name, id or description of the PPAC RBAC role to retrieve.
+Role id, name, or description filter.
 
-Use wildcards (*) for partial matches.
-If not specified, all roles will be returned.
+Wildcards are accepted.
+
+Default: *
 
 ```yaml
 Type: String
@@ -54,11 +60,11 @@ Required: False
 Position: 1
 Default value: *
 Accept pipeline input: False
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -AsExcelOutput
-Instructs the command to output the results to an Excel file instead of the console.
+Instructs the cmdlet to output the results as an Excel file.
 
 ```yaml
 Type: SwitchParameter
@@ -79,11 +85,9 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### D365Bap.Tools.PpacRbacRole[]
+### System.Object[]
 ## NOTES
-Author: Mötz Jensen (@Splaxi)
-
-Based on:
-https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
-https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
+Author: d365bap.tools contributors
 
 ## RELATED LINKS

@@ -1,7 +1,7 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
 schema: 2.0.0
 ---
 
@@ -27,21 +27,27 @@ Queries the developer tools service for every published build of one application
 Get-PpacFinOpsBuild -AppVersion "10.0.49"
 ```
 
-Lists all builds of the 10.0.49 track.
+It lists all builds of the 10.0.49 track.
+It uses -AppVersion "10.0.49" to choose the track.
+It uses -EnvironmentId when omitted for the first FinOps environment.
 
 ### EXAMPLE 2
 ```
 Get-PpacFinOpsVersion -Latest | Get-PpacFinOpsBuild -Latest
 ```
 
-Lists the newest build of the newest track.
+It lists the newest build of the newest track.
+It uses -Latest to return only the newest build.
+It uses -EnvironmentId when omitted for the first FinOps environment.
 
 ### EXAMPLE 3
 ```
 Get-PpacFinOpsBuild -AsExcelOutput
 ```
 
-Lists all builds of the newest track into an Excel file.
+It lists all builds of the newest track into an Excel file.
+It uses -AsExcelOutput to write the results into an Excel file.
+It uses -EnvironmentId when omitted for the first FinOps environment.
 
 ## PARAMETERS
 
@@ -114,7 +120,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### D365Bap.Tools.PpacFinOpsBuild[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

@@ -1,7 +1,8 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
 schema: 2.0.0
 ---
 
@@ -25,26 +26,35 @@ This command is used to retrieve the list of service principals that are assigne
 
 ### EXAMPLE 1
 ```
+Get-PpacRbacRoleMember
+```
+
+Lists all PPAC RBAC role assignments.
+
+### EXAMPLE 2
+```
 Get-PpacRbacRoleMember -Role "*admin*"
 ```
 
-This command retrieves all members of PPAC RBAC roles with names or descriptions containing "admin".
+Lists assignments that match the filter.
+It uses -Role to filter on role id, name, or description.
 
-### EXAMPLE 2
+### EXAMPLE 3
 ```
 Get-PpacRbacRoleMember -ServicePrincipalId "00000000-0000-0000-0000-000000000000" -AsExcelOutput
 ```
 
-This command retrieves all PPAC RBAC role assignments for the service principal with object id "00000000-0000-0000-0000-000000000000".
-The results will be exported to an Excel file instead of being displayed in the console.
+Exports assignments for one service principal.
+It uses -ServicePrincipalId to select the service principal.
+It uses -AsExcelOutput to write an Excel file.
 
 ## PARAMETERS
 
 ### -ServicePrincipalId
-The object id of the service principal to filter by.
+Service principal object id filter.
+Wildcards are accepted.
 
-You can use wildcards (*) for partial matches.
-If not specified, members of all service principals will be returned.
+Default: *
 
 ```yaml
 Type: String
@@ -55,14 +65,14 @@ Required: False
 Position: 1
 Default value: *
 Accept pipeline input: False
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -Role
-The name, id or description of the PPAC RBAC role to filter by.
+Role id, name, or description filter.
+Wildcards are accepted.
 
-You can use wildcards (*) for partial matches.
-If not specified, members of all roles will be returned.
+Default: *
 
 ```yaml
 Type: String
@@ -73,11 +83,11 @@ Required: False
 Position: 2
 Default value: *
 Accept pipeline input: False
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -AsExcelOutput
-Instructs the command to output the results to an Excel file instead of the console.
+Instructs the cmdlet to output the results as an Excel file.
 
 ```yaml
 Type: SwitchParameter
@@ -98,11 +108,16 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### D365Bap.Tools.PpacRbacRoleAssignment[]
+### System.Object[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 
-Based on:
-https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
-https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
-
 ## RELATED LINKS
+
+[https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential](https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential)
+
+[https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential]()

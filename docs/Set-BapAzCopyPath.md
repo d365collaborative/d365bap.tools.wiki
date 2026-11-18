@@ -1,14 +1,14 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/rest/api/power-platform/authorization/role-based-access-control/delete-role-assignment
 schema: 2.0.0
 ---
 
 # Set-BapAzCopyPath
 
 ## SYNOPSIS
-Sets the path to the AzCopy executable.
+Sets the AzCopy executable location used by the module.
 
 ## SYNTAX
 
@@ -17,7 +17,7 @@ Set-BapAzCopyPath [-Path] <String> [-ProgressAction <ActionPreference>] [<Common
 ```
 
 ## DESCRIPTION
-This function sets the path to the AzCopy executable, ensuring that it exists and is accessible.
+Stores the AzCopy executable location after verifying the file exists and is accessible.
 
 ## EXAMPLES
 
@@ -26,12 +26,13 @@ This function sets the path to the AzCopy executable, ensuring that it exists an
 Set-BapAzCopyPath -Path "C:\temp\d365bap.tools\AzCopy\AzCopy.exe"
 ```
 
-This will set the path to the AzCopy executable.
+Stores the AzCopy executable location for later module use.
+It uses -Path C:\temp\d365bap.tools\AzCopy\AzCopy.exe.
 
 ## PARAMETERS
 
 ### -Path
-The full path to the AzCopy executable.
+Full filesystem location of the AzCopy executable.
 
 ```yaml
 Type: String
@@ -52,6 +53,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### System.Void
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

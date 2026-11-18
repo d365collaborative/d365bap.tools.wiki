@@ -1,14 +1,14 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://github.com/d365collaborative/d365bap.tools/wiki/AOS-Capacity-Math
 schema: 2.0.0
 ---
 
 # Get-UdeConnection
 
 ## SYNOPSIS
-Retrieves the UDE connection information.
+Gets the active UDE connection details from the CRM Developer Toolkit.
 
 ## SYNTAX
 
@@ -17,7 +17,7 @@ Get-UdeConnection [[-Path] <String>] [-AsExcelOutput] [-ProgressAction <ActionPr
 ```
 
 ## DESCRIPTION
-This function retrieves the connection information that is currently used by Visual Studio for the User Development Environment (UDE).
+Reads the Visual Studio CRM Developer Toolkit config and returns the active User Development Environment connection details for the current toolkit session.
 
 ## EXAMPLES
 
@@ -26,14 +26,16 @@ This function retrieves the connection information that is currently used by Vis
 Get-UdeConnection
 ```
 
-This will retrieve the UDE connection information.
+Gets the active UDE connection details.
+It uses the default -Path $env:APPDATA\Microsoft\CRMDeveloperToolKit.
+It does not use -AsExcelOutput, so results go to the console.
 
 ## PARAMETERS
 
 ### -Path
-The path to the UDE configuration file.
+The path to the UDE configuration folder.
 
-Defaults to CRMDeveloperToolKit which is the tool used by Visual Studio to communicate with Dynamics 365 / Power Platform environments.
+Default: $env:APPDATA\Microsoft\CRMDeveloperToolKit
 
 ```yaml
 Type: String
@@ -48,9 +50,7 @@ Accept wildcard characters: False
 ```
 
 ### -AsExcelOutput
-Instruct the cmdlet to output all details directly to an Excel file.
-
-Will include all properties, including those not shown by default in the console output.
+Outputs all details to an Excel file, including hidden properties.
 
 ```yaml
 Type: SwitchParameter
@@ -71,6 +71,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### D365Bap.Tools.UdeConnection[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

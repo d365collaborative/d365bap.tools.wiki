@@ -1,7 +1,7 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/rest/api/power-platform/authorization/role-based-access-control/delete-role-assignment
 schema: 2.0.0
 ---
 
@@ -33,15 +33,16 @@ Switching validates first and keeps the current provider on failure.
 Set-BapToolsAuthProvider -AzAccount
 ```
 
-This will set the token minting provider to AzAccount.
+Selects Az.Accounts for token acquisition.
+It uses -AzAccount.
 
 ### EXAMPLE 2
 ```
 Set-BapToolsAuthProvider -AzCli
 ```
 
-This will validate the Azure CLI installation and its login
-state, then set the token minting provider to AzCli.
+Validates the Azure CLI installation and account context, then selects Azure CLI.
+It uses -AzCli.
 
 ## PARAMETERS
 
@@ -82,6 +83,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### System.Void
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

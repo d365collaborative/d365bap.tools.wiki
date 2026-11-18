@@ -1,14 +1,15 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
 schema: 2.0.0
 ---
 
 # Get-FscmOdata
 
 ## SYNOPSIS
-Query an OData entity from a Finance and Operations environment.
+Queries a Finance and Operations OData entity.
 
 ## SYNTAX
 
@@ -26,9 +27,10 @@ Get-FscmOdata -EnvironmentId <String> -Entity <String> [-ODataQuery <String>] [-
 ```
 
 ## DESCRIPTION
-Invokes a GET request against the Finance and Operations OData endpoint for the specified entity, handling authentication, optional query filters, cross-company access, and automatic pagination via nextLink traversal.
-
-Includes built-in retry logic for 429 (Too Many Requests) responses.
+Sends a GET request to the Finance and Operations OData endpoint and returns the
+matching records.
+Handles authentication, query filters, cross-company access,
+nextLink pagination, and automatic retries for throttled requests.
 
 ## EXAMPLES
 
@@ -37,49 +39,65 @@ Includes built-in retry logic for 429 (Too Many Requests) responses.
 Get-FscmOdata -EnvironmentId "ContosoEnv" -Entity "SysAADClients"
 ```
 
-This command retrieves all records from the SysAADClients OData entity in the environment "ContosoEnv".
+Retrieves every record from one OData entity.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Entity to select the "SysAADClients" entity set.
 
 ### EXAMPLE 2
 ```
 Get-FscmOdata -EnvironmentId "ContosoEnv" -Entity "SystemUsers" -ODataQuery "`$filter=IsActive eq true"
 ```
 
-This command retrieves all active system users from the environment "ContosoEnv" using an OData filter.
+Retrieves only active system users through a query filter.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Entity to select the "SystemUsers" entity set.
+It uses -ODataQuery to send the filter expression.
 
 ### EXAMPLE 3
 ```
 Get-FscmOdata -EnvironmentId "ContosoEnv" -Entity "SystemUsers" -CrossCompany
 ```
 
-This command retrieves system users across all legal entities in the environment "ContosoEnv".
+Retrieves system users across all legal entities.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Entity to select the "SystemUsers" entity set.
+It uses -CrossCompany to include every legal entity.
 
 ### EXAMPLE 4
 ```
 Get-FscmOdata -EnvironmentId "ContosoEnv" -Entity "SysAADClients" -TraverseNextLink
 ```
 
-This command retrieves all records from the SysAADClients entity, following pagination links until all pages are returned.
+Follows pagination links until every page is returned.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Entity to select the "SysAADClients" entity set.
+It uses -TraverseNextLink to request all pages.
 
 ### EXAMPLE 5
 ```
 Get-FscmOdata -EnvironmentId "ContosoEnv" -Entity "SysAADClients" -TraverseNextLink -ThrottleSeed 3
 ```
 
-This command retrieves all pages from the SysAADClients entity, pausing between 1 and 3 seconds between each page request to reduce the risk of throttling.
+Pauses between pages to reduce the risk of throttling.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Entity to select the "SysAADClients" entity set.
+It uses -TraverseNextLink to request all pages.
+It uses -ThrottleSeed 3 to wait up to three seconds between pages.
 
 ### EXAMPLE 6
 ```
 Get-FscmOdata -EnvironmentId "ContosoEnv" -Entity "SysAADClients" -AsExcelOutput
 ```
 
-This command retrieves all records from the SysAADClients entity in the environment "ContosoEnv" and exports the results to an Excel file.
+Exports every retrieved record to an Excel file.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Entity to select the "SysAADClients" entity set.
+It uses -AsExcelOutput to write the records to a workbook.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The ID of the environment to query.
-
-Can be either the environment name, the environment GUID (PPAC) or the LCS environment ID.
+Environment name, environment GUID (PPAC), or LCS environment ID.
 
 ```yaml
 Type: String
@@ -94,8 +112,8 @@ Accept wildcard characters: False
 ```
 
 ### -Entity
-The OData entity name to query, e.g.
-"SysAADClients" or "SystemUsers".
+The OData entity collection name to query, e.g.
+"SysAADClients".
 
 ```yaml
 Type: String
@@ -110,10 +128,8 @@ Accept wildcard characters: False
 ```
 
 ### -ODataQuery
-An optional OData query string to append to the request, e.g.
-"\`$filter=IsActive eq true&\`$select=UserId,Name".
-
-Do not include the leading "?".
+Optional query string without the leading "?", e.g.
+'$filter=IsActive eq true'.
 
 ```yaml
 Type: String
@@ -128,7 +144,7 @@ Accept wildcard characters: False
 ```
 
 ### -CrossCompany
-Instructs the cmdlet to append "cross-company=true" to the request, returning records across all legal entities.
+Adds "cross-company=true" so records from all legal entities are returned.
 
 ```yaml
 Type: SwitchParameter
@@ -143,9 +159,7 @@ Accept wildcard characters: False
 ```
 
 ### -TraverseNextLink
-Instructs the cmdlet to follow "@odata.nextLink" pagination and accumulate all pages into the result.
-
-Must be used together with the NextLink parameter set.
+Follows "@odata.nextLink" pagination and accumulates every page in the result.
 
 ```yaml
 Type: SwitchParameter
@@ -160,9 +174,7 @@ Accept wildcard characters: False
 ```
 
 ### -ThrottleSeed
-When specified, introduces a random delay between 1 and ThrottleSeed seconds after each page request to reduce throttling risk.
-
-Only valid when TraverseNextLink is also specified.
+Random delay in seconds, between 1 and this value, after each page request.
 
 ```yaml
 Type: Int32
@@ -177,7 +189,7 @@ Accept wildcard characters: False
 ```
 
 ### -AsExcelOutput
-Instructs the cmdlet to export the retrieved records to an Excel file.
+Exports the retrieved records to an Excel file instead of the pipeline.
 
 ```yaml
 Type: SwitchParameter
@@ -198,7 +210,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### System.Management.Automation.PSObject[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

@@ -1,7 +1,8 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
 schema: 2.0.0
 ---
 
@@ -30,10 +31,8 @@ Get-FscmOdataToken -EnvironmentId <String> [-AsBearerToken] [-ProgressAction <Ac
 ```
 
 ## DESCRIPTION
-Acquires an Azure access token scoped to the Finance and Operations (FnO) OData resource of the specified environment, using the cached credentials in the local Azure PowerShell context.
-
-The token is returned in plain text.
-Handle the output accordingly.
+Reads cached credentials and returns a token for the environment resource.
+Handle the output as plain text.
 
 ## EXAMPLES
 
@@ -42,29 +41,31 @@ Handle the output accordingly.
 Get-FscmOdataToken -EnvironmentId "ContosoEnv"
 ```
 
-This command acquires an OData access token for the environment "ContosoEnv" and returns the raw token string.
+Returns the raw token for the environment.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
 
 ### EXAMPLE 2
 ```
 Get-FscmOdataToken -EnvironmentId "ContosoEnv" -AsBearerToken
 ```
 
-This command acquires an OData access token for the environment "ContosoEnv" and returns it as a bearer token string, ready to use directly in an Authorization header.
+Returns the bearer token for header use.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -AsBearerToken to add the bearer prefix.
 
 ### EXAMPLE 3
 ```
-$token = Get-FscmOdataToken -EnvironmentId "ContosoEnv" -AsObject
-PS C:\> Invoke-RestMethod -Uri $uri -Headers @{ Authorization = $token.BearerToken }
+Get-FscmOdataToken -EnvironmentId "ContosoEnv" -AsObject
 ```
 
-This command acquires an OData access token for the environment "ContosoEnv" and returns a typed object with both Token and BearerToken properties.
+Returns the token as a typed object.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -AsObject to request the typed object.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The ID of the environment to acquire the token for.
-
-Can be either the environment name, the environment GUID (PPAC) or the LCS environment ID.
+Environment name, environment GUID (PPAC), or LCS environment ID.
 
 ```yaml
 Type: String
@@ -79,7 +80,7 @@ Accept wildcard characters: False
 ```
 
 ### -AsBearerToken
-Output the token as a "Bearer" prefix string, ready to use in an Authorization header.
+Returns the token with a bearer prefix for header use.
 
 ```yaml
 Type: SwitchParameter
@@ -94,7 +95,7 @@ Accept wildcard characters: False
 ```
 
 ### -AsObject
-Output a typed PSCustomObject with Token and BearerToken properties.
+Returns a typed object with token details.
 
 ```yaml
 Type: SwitchParameter
@@ -117,7 +118,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### System.String
 ### System.String
-### System.Management.Automation.PSObject
+### D365Bap.Tools.FscmOdataToken
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

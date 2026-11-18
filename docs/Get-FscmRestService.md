@@ -1,7 +1,8 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
 schema: 2.0.0
 ---
 
@@ -18,14 +19,10 @@ Get-FscmRestService [-EnvironmentId] <String> [[-Name] <String>] [[-TraverseTo] 
 ```
 
 ## DESCRIPTION
-Retrieves service metadata from the Finance and Operations /api/services endpoint.
-
-Services are organized in a four-level hierarchy: service groups → services → operations → operation parameters.
-
-The TraverseTo parameter controls how deep into the hierarchy the results are expanded.
-Each returned object represents a single node at the requested level, with all higher-level identifier fields always populated.
-
-Supports wildcard and exact matching against the ServiceGroupName, ServiceName, OperationName, and ParameterName fields - any match on a populated field will include the record.
+Reads the /api/services endpoint and returns one object per node at the
+requested depth.
+Higher-level identifiers stay populated, and each row
+carries an error message when a request fails.
 
 ## EXAMPLES
 
@@ -34,44 +31,53 @@ Supports wildcard and exact matching against the ServiceGroupName, ServiceName, 
 Get-FscmRestService -EnvironmentId "ContosoEnv"
 ```
 
-This command retrieves all service groups from the environment "ContosoEnv".
+Lists every service group in the environment.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses the default -TraverseTo ServiceGroup.
 
 ### EXAMPLE 2
 ```
 Get-FscmRestService -EnvironmentId "ContosoEnv" -TraverseTo Service
 ```
 
-This command retrieves all services within every service group from the environment "ContosoEnv".
+Lists every service within each service group.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -TraverseTo Service to expand one level deeper.
 
 ### EXAMPLE 3
 ```
 Get-FscmRestService -EnvironmentId "ContosoEnv" -TraverseTo Operation -Name "*Sales*"
 ```
 
-This command retrieves all operations whose service group name, service name, or operation name contains "Sales" from the environment "ContosoEnv".
+Finds operations whose group, service, or operation name contains "Sales".
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -TraverseTo Operation to return one row per operation.
+It uses -Name "*Sales*" to filter the hierarchy by wildcard.
 
 ### EXAMPLE 4
 ```
 Get-FscmRestService -EnvironmentId "ContosoEnv" -TraverseTo Detail -Name "SalesOrderService"
 ```
 
-This command retrieves all operation parameter details within the "SalesOrderService" service group from the environment "ContosoEnv".
-
-The filter matches against ServiceGroupName, ServiceName, OperationName, and ParameterName.
+Returns one row per operation parameter for matching names.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -TraverseTo Detail to return the parameter level.
+It uses -Name "SalesOrderService" to filter the hierarchy.
 
 ### EXAMPLE 5
 ```
 Get-FscmRestService -EnvironmentId "ContosoEnv" -TraverseTo Detail -AsExcelOutput
 ```
 
-This command retrieves full parameter details for all REST services in the environment "ContosoEnv" and exports the results to an Excel file.
+Exports full parameter details to an Excel workbook.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -TraverseTo Detail to return the parameter level.
+It uses -AsExcelOutput to write the rows to a workbook.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The ID of the environment to retrieve REST service metadata from.
-
-Can be either the environment name, the environment GUID (PPAC) or the LCS environment ID.
+Environment name, environment GUID (PPAC), or LCS environment ID.
 
 ```yaml
 Type: String
@@ -86,13 +92,9 @@ Accept wildcard characters: False
 ```
 
 ### -Name
-The value to filter the results by.
+Filter on service group, service, operation, or parameter name.
 
-Filters against ServiceGroupName, ServiceName, OperationName, and ParameterName - any match on a populated field at the current traversal level will include the record.
-
-Supports wildcard characters for flexible matching.
-
-Default value is "*", which returns all items at the requested traversal level.
+Default: *
 
 ```yaml
 Type: String
@@ -103,17 +105,13 @@ Required: False
 Position: 2
 Default value: *
 Accept pipeline input: False
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -TraverseTo
-Controls how deep into the service hierarchy the results are expanded.
+Controls how deep the service hierarchy is expanded.
 
-ServiceGroup: Returns one object per service group.
-This is the default.
-Service: Returns one object per service within each group.
-Operation: Returns one object per operation within each service, including a joined list of parameter names and the return type.
-Detail: Returns one object per parameter within each operation, including the parameter type.
+Default: ServiceGroup
 
 ```yaml
 Type: String
@@ -128,7 +126,7 @@ Accept wildcard characters: False
 ```
 
 ### -AsExcelOutput
-Instructs the cmdlet to export the retrieved service metadata to an Excel file.
+Exports the retrieved metadata to an Excel workbook.
 
 ```yaml
 Type: SwitchParameter
@@ -149,7 +147,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### D365Bap.Tools.FscmRestService[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

@@ -1,7 +1,7 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://github.com/d365collaborative/d365bap.tools/wiki/AOS-Capacity-Math
 schema: 2.0.0
 ---
 
@@ -18,9 +18,8 @@ Get-UdePackageLocalDirectory [[-Version] <String>] [-AsExcelOutput] [-ProgressAc
 ```
 
 ## DESCRIPTION
-Finds installed package folders under the local Dynamics 365 developer folder
-
-Returns the full PackagesLocalDirectory path for each match, sorted ascending
+Finds installed package folders under the local Dynamics 365 developer folder.
+Returns each PackagesLocalDirectory path, sorted ascending, with AppVersion from the cached FinOps catalog.
 
 ## EXAMPLES
 
@@ -30,7 +29,8 @@ Get-UdePackageLocalDirectory
 ```
 
 Lists all local PackagesLocalDirectory paths.
-It will only include versions where PackagesLocalDirectory exists.
+It will use the default -Version '*' for installed versions.
+It will include only versions where PackagesLocalDirectory exists.
 
 ### EXAMPLE 2
 ```
@@ -38,7 +38,8 @@ Get-UdePackageLocalDirectory -Version '10.0.2345*'
 ```
 
 Lists matching PackagesLocalDirectory paths.
-Wildcards are supported.
+It will use -Version '10.0.2345*' to filter the installed versions.
+It will support wildcards in -Version.
 
 ### EXAMPLE 3
 ```
@@ -46,11 +47,13 @@ Get-UdePackageLocalDirectory -AsExcelOutput
 ```
 
 Lists all local PackagesLocalDirectory paths into an Excel file.
+It will use the default -Version '*' for the local versions.
+It will use -AsExcelOutput to write the result to an Excel file.
 
 ## PARAMETERS
 
 ### -Version
-Packages version to include.
+Packages version or AppVersion (PackagesVersion) label.
 Supports wildcards.
 
 Default: '*'.
@@ -64,7 +67,7 @@ Required: False
 Position: 1
 Default value: *
 Accept pipeline input: False
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -AsExcelOutput
@@ -89,7 +92,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### D365Bap.Tools.UdePackageLocalDirectory
+### D365Bap.Tools.UdePackageLocalDirectory[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

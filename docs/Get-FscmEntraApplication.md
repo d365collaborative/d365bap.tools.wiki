@@ -1,14 +1,15 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
 schema: 2.0.0
 ---
 
 # Get-FscmEntraApplication
 
 ## SYNOPSIS
-Get Entra (AAD) registered applications from a Finance and Operations environment.
+Get Entra registered applications from a Finance and Operations environment.
 
 ## SYNTAX
 
@@ -18,9 +19,8 @@ Get-FscmEntraApplication [-EnvironmentId] <String> [[-ClientId] <String>] [-AsEx
 ```
 
 ## DESCRIPTION
-Retrieves the registered Entra (Azure AD) client applications from the SysAADClients OData entity in a Finance and Operations environment.
-
-Supports wildcard and exact matching against the ClientId (AadClientId), Name, and UserId fields.
+Reads the SysAADClients entity and returns one object per registered app.
+Each row carries identifiers for lookup.
 
 ## EXAMPLES
 
@@ -29,62 +29,40 @@ Supports wildcard and exact matching against the ClientId (AadClientId), Name, a
 Get-FscmEntraApplication -EnvironmentId "ContosoEnv"
 ```
 
-This command retrieves all Entra registered applications from the environment "ContosoEnv".
+Lists every registered app in the environment.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
 
 ### EXAMPLE 2
-```
-Get-FscmEntraApplication -EnvironmentId "ContosoEnv" -ClientId "00000000-0000-0000-0000-000000000001"
-```
-
-This command retrieves the Entra application with the exact client ID "00000000-0000-0000-0000-000000000001" from the environment "ContosoEnv".
-
-The filter is matched against the ClientId (AadClientId), Name, and UserId fields.
-
-### EXAMPLE 3
-```
-Get-FscmEntraApplication -EnvironmentId "ContosoEnv" -ClientId "*1234*"
-```
-
-This command retrieves all Entra applications where the ClientId (AadClientId), Name, or UserId contains "1234" from the environment "ContosoEnv".
-
-### EXAMPLE 4
-```
-Get-FscmEntraApplication -EnvironmentId "ContosoEnv" -ClientId "IntegrationApp"
-```
-
-This command retrieves the Entra application with the exact Name "IntegrationApp" from the environment "ContosoEnv".
-
-The filter is matched against the ClientId (AadClientId), Name, and UserId fields.
-
-### EXAMPLE 5
-```
-Get-FscmEntraApplication -EnvironmentId "ContosoEnv" -ClientId "*Integration*"
-```
-
-This command retrieves all Entra applications where the ClientId (AadClientId), Name, or UserId contains "Integration" from the environment "ContosoEnv".
-
-### EXAMPLE 6
 ```
 Get-FscmEntraApplication -EnvironmentId "ContosoEnv" -ClientId "Admin"
 ```
 
-This command retrieves the Entra application associated with the UserId "Admin" from the environment "ContosoEnv".
+Finds apps by user value.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -ClientId "Admin" to match the user.
 
-The filter is matched against the ClientId (AadClientId), Name, and UserId fields.
+### EXAMPLE 3
+```
+Get-FscmEntraApplication -EnvironmentId "ContosoEnv" -ClientId "*Integration*"
+```
 
-### EXAMPLE 7
+Finds apps with a wildcard filter.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -ClientId "*Integration*" to match many apps.
+
+### EXAMPLE 4
 ```
 Get-FscmEntraApplication -EnvironmentId "ContosoEnv" -AsExcelOutput
 ```
 
-This command retrieves all Entra registered applications from the environment "ContosoEnv" and exports the results to an Excel file.
+Exports every registered app to an Excel workbook.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -AsExcelOutput to write the rows to a workbook.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The ID of the environment to retrieve Entra applications from.
-
-Can be either the environment name, the environment GUID (PPAC) or the LCS environment ID.
+Environment name, environment GUID (PPAC), or LCS environment ID.
 
 ```yaml
 Type: String
@@ -99,13 +77,9 @@ Accept wildcard characters: False
 ```
 
 ### -ClientId
-The value to filter the results by.
+Filter on client, app, or user value.
 
-Filters across the ClientId (AadClientId), Name, and UserId fields - any match on any of the three will include the record.
-
-Supports wildcard characters for flexible matching.
-
-Default value is "*", which returns all registered applications.
+Default: *
 
 ```yaml
 Type: String
@@ -116,11 +90,11 @@ Required: False
 Position: 2
 Default value: *
 Accept pipeline input: False
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -AsExcelOutput
-Instructs the cmdlet to export the retrieved application information to an Excel file.
+Exports the retrieved metadata to an Excel workbook.
 
 ```yaml
 Type: SwitchParameter
@@ -141,7 +115,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### D365Bap.Tools.FscmEntraApplication[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

@@ -1,7 +1,8 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
 schema: 2.0.0
 ---
 
@@ -18,11 +19,8 @@ Get-FscmInstalledModel [-EnvironmentId] <String> [[-Name] <String>] [-AsExcelOut
 ```
 
 ## DESCRIPTION
-Retrieves the list of installed models from a Finance and Operations environment using the GetInstalledModules OData action.
-
-Each installed model is parsed into its Name, Version, Module, Publisher, and DisplayName parts.
-
-Supports wildcard and exact matching against the Name, DisplayName, and Module fields.
+Reads the installed modules action and returns one object per installed model.
+Each row carries display, version, module, and publisher details.
 
 ## EXAMPLES
 
@@ -31,37 +29,40 @@ Supports wildcard and exact matching against the Name, DisplayName, and Module f
 Get-FscmInstalledModel -EnvironmentId "ContosoEnv"
 ```
 
-This command retrieves all installed models from the environment "ContosoEnv".
+Lists every installed model in the environment.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
 
 ### EXAMPLE 2
 ```
 Get-FscmInstalledModel -EnvironmentId "ContosoEnv" -Name "*Application*"
 ```
 
-This command retrieves all installed models whose Name, DisplayName, or Module contains "Application" from the environment "ContosoEnv".
+Finds installed models with a wildcard filter.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Name "*Application*" to match many models.
 
 ### EXAMPLE 3
 ```
 Get-FscmInstalledModel -EnvironmentId "ContosoEnv" -Name "ApplicationSuite"
 ```
 
-This command retrieves installed models with the Module "ApplicationSuite" from the environment "ContosoEnv".
-
-The filter matches against the model Name, DisplayName, and Module fields.
+Finds installed models by module value.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Name "ApplicationSuite" to match the module.
 
 ### EXAMPLE 4
 ```
 Get-FscmInstalledModel -EnvironmentId "ContosoEnv" -AsExcelOutput
 ```
 
-This command retrieves all installed models from the environment "ContosoEnv" and exports the results to an Excel file.
+Exports every installed model to an Excel workbook.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -AsExcelOutput to write the rows to a workbook.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The ID of the environment to retrieve installed models from.
-
-Can be either the environment name, the environment GUID (PPAC) or the LCS environment ID.
+Environment name, environment GUID (PPAC), or LCS environment ID.
 
 ```yaml
 Type: String
@@ -76,13 +77,9 @@ Accept wildcard characters: False
 ```
 
 ### -Name
-The value to filter the results by.
+Filter on display, model, or module value.
 
-Filters against the model Name, DisplayName, and Module fields - any match on any of the three will include the record.
-
-Supports wildcard characters for flexible matching.
-
-Default value is "*", which returns all installed models.
+Default: *
 
 ```yaml
 Type: String
@@ -93,11 +90,11 @@ Required: False
 Position: 2
 Default value: *
 Accept pipeline input: False
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -AsExcelOutput
-Instructs the cmdlet to export the retrieved installed models to an Excel file.
+Exports the retrieved metadata to an Excel workbook.
 
 ```yaml
 Type: SwitchParameter
@@ -118,7 +115,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### D365Bap.Tools.FscmInstalledModel[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

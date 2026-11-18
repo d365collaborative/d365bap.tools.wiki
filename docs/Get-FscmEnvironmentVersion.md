@@ -1,7 +1,8 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
 schema: 2.0.0
 ---
 
@@ -18,9 +19,8 @@ Get-FscmEnvironmentVersion [-EnvironmentId] <String> [-AsExcelOutput] [-Progress
 ```
 
 ## DESCRIPTION
-Retrieves the application version, application build version, and platform build version from a Finance and Operations environment using OData actions.
-
-Returns a single object with the ApplicationVersion, ApplicationBuild, and PlatformBuild values.
+Reads version actions and returns one object with application and platform details.
+Each row carries build identifiers.
 
 ## EXAMPLES
 
@@ -29,21 +29,22 @@ Returns a single object with the ApplicationVersion, ApplicationBuild, and Platf
 Get-FscmEnvironmentVersion -EnvironmentId "ContosoEnv"
 ```
 
-This command retrieves the version numbers from the environment "ContosoEnv" and displays them in the console.
+Lists version details for the environment.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
 
 ### EXAMPLE 2
 ```
 Get-FscmEnvironmentVersion -EnvironmentId "ContosoEnv" -AsExcelOutput
 ```
 
-This command retrieves the version numbers from the environment "ContosoEnv" and exports the results to an Excel file.
+Exports version details to an Excel workbook.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -AsExcelOutput to write the rows to a workbook.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The ID of the environment to retrieve version numbers from.
-
-Can be either the environment name, the environment GUID (PPAC) or the LCS environment ID.
+Environment name, environment GUID (PPAC), or LCS environment ID.
 
 ```yaml
 Type: String
@@ -58,7 +59,7 @@ Accept wildcard characters: False
 ```
 
 ### -AsExcelOutput
-Instructs the cmdlet to export the retrieved version numbers to an Excel file.
+Exports the retrieved version details to an Excel workbook.
 
 ```yaml
 Type: SwitchParameter
@@ -79,7 +80,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object
+### D365Bap.Tools.FscmEnvironmentVersion[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

@@ -1,74 +1,168 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://github.com/d365collaborative/d365bap.tools/wiki/AOS-Capacity-Math
 schema: 2.0.0
 ---
 
 # Invoke-UdeDbQuery
 
 ## SYNOPSIS
-Invokes a SQL query against a UDE database using cached JIT access credentials.
+Invokes a SQL query against a UDE database using JIT access credentials.
 
 ## SYNTAX
 
+### Cached (Default)
 ```
 Invoke-UdeDbQuery [-Id] <String> [-Query] <String> [[-QueryTimeout] <Int32>] [-AsExcelOutput]
  [-ProgressAction <ActionPreference>] [<CommonParameters>]
 ```
 
-## DESCRIPTION
-This function executes a SQL query against the database of a specified environment.
+### Environment
+```
+Invoke-UdeDbQuery -EnvironmentId <String> [-Role <String>] [-Query] <String> [[-QueryTimeout] <Int32>]
+ [-AsExcelOutput] [-ProgressAction <ActionPreference>] [<CommonParameters>]
+```
 
-It uses JIT access credentials from the local cache (see Get-UdeDbJitCache) and never
-obtains credentials itself.
+### Credential
+```
+Invoke-UdeDbQuery -JitCredential <PSObject> [-Query] <String> [[-QueryTimeout] <Int32>] [-AsExcelOutput]
+ [-ProgressAction <ActionPreference>] [<CommonParameters>]
+```
+
+## DESCRIPTION
+Executes SQL with the bundled client using fresh, supplied, or cached JIT credentials.
+Fresh and supplied credentials stay in memory and need no CredentialManager or SSMS.
 
 ## EXAMPLES
 
 ### EXAMPLE 1
 ```
-Get-UdeDbJit -EnvironmentId "eec2c11a-a4c7-4e1d-b8ed-f62acc9c74c6" -Role Reader | Set-UdeDbJitCache -Id "motz01-reader"
-PS C:\> Invoke-UdeDbQuery -Id "motz01-reader" -Query "SELECT TOP (10) name FROM sys.tables ORDER BY name"
+Invoke-UdeDbQuery -EnvironmentId "dev-environment" -Query "SELECT DB_NAME() AS DatabaseName"
 ```
 
-This will cache Reader JIT access credentials for the environment "eec2c11a-a4c7-4e1d-b8ed-f62acc9c74c6" (waiting 60 seconds
-for backend propagation) and then execute the query using the cached credentials.
-It will return one object per row.
+Requests temporary Reader access and queries the environment.
+It uses -EnvironmentId to request fresh JIT credentials without caching them.
+It uses the default -Role Reader.
+It executes the SQL in -Query after the JIT propagation wait.
+It uses the default -QueryTimeout of 60 seconds.
+It leaves -AsExcelOutput disabled by default and returns rows.
 
 ### EXAMPLE 2
 ```
-Invoke-UdeDbQuery -Id "motz01-writer" -Query "UPDATE dbo.MyTable SET MyColumn = 1 WHERE Id = 42"
+$jit = Get-UdeDbJit -EnvironmentId "dev-environment"
+PS C:\> Invoke-UdeDbQuery -JitCredential $jit -Query "SELECT DB_NAME() AS DatabaseName"
 ```
 
-This will execute the data modifying statement using the cached Writer JIT access credentials
-for the ID "motz01-writer" and return the number of affected rows.
+Reuses temporary credentials without storing them in the SSMS cache.
+It uses -EnvironmentId to request the credentials.
+It passes -JitCredential directly from Get-UdeDbJit.
+It uses the default -Role Reader when requesting the credentials.
+It executes the SQL in -Query.
+It uses the default -QueryTimeout of 60 seconds.
+It leaves -AsExcelOutput disabled by default and returns rows.
 
 ### EXAMPLE 3
 ```
-Get-UdeDbJitCache -Id "motz01-reader" | Invoke-UdeDbQuery -Query "SELECT * FROM dbo.MyTable" -AsExcelOutput
+Invoke-UdeDbQuery -Id "dev-reader" -Query "SELECT TOP (10) name FROM sys.tables ORDER BY name"
 ```
 
-This will execute the query using the cached JIT access credentials piped in from Get-UdeDbJitCache.
-It will output all details directly to an Excel file.
+Runs a query with cached Reader credentials.
+It uses -Id to select the cached credentials.
+It uses the cached role; -Role defaults to Reader for fresh access.
+It executes the SQL in -Query and returns one object per row.
+It uses the default -QueryTimeout of 60 seconds.
+It leaves -AsExcelOutput disabled by default and returns rows.
+
+### EXAMPLE 4
+```
+Invoke-UdeDbQuery -Id "dev-writer" -Query "UPDATE dbo.MyTable SET MyColumn = 1 WHERE Id = 42"
+```
+
+Updates rows with cached Writer credentials.
+It uses -Id to select the cached credentials.
+It uses the cached role; -Role defaults to Reader for fresh access.
+It executes -Query and returns RowsAffected when no rows are returned.
+It uses the default -QueryTimeout of 60 seconds.
+It leaves -AsExcelOutput disabled by default and returns the result.
+
+### EXAMPLE 5
+```
+Get-UdeDbJitCache -Id "dev-reader" | Invoke-UdeDbQuery -Query "SELECT * FROM dbo.MyTable" -AsExcelOutput
+```
+
+Exports query results to Excel.
+It uses -Id from the piped cache entry to select credentials.
+It uses the cached role; -Role defaults to Reader for fresh access.
+It executes the SQL in -Query.
+It uses the default -QueryTimeout of 60 seconds.
+It enables -AsExcelOutput to write all result properties to Excel.
 
 ## PARAMETERS
 
 ### -Id
-The unique identifier of the cached JIT access credentials to use.
-
-Supports wildcard patterns.
-If multiple cached credentials match, the cmdlet stops and asks
-you to be specific.
+Cached JIT credential ID.
+Wildcards must match exactly one entry.
 
 ```yaml
 Type: String
-Parameter Sets: (All)
+Parameter Sets: Cached
 Aliases:
 
 Required: True
 Position: 1
 Default value: None
 Accept pipeline input: True (ByPropertyName)
+Accept wildcard characters: False
+```
+
+### -EnvironmentId
+Environment name or GUID for fresh JIT access, without caching credentials.
+Supports wildcards.
+
+```yaml
+Type: String
+Parameter Sets: Environment
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Role
+JIT access role for fresh credentials.
+Writer permits data changes.
+
+Default: Reader.
+
+```yaml
+Type: String
+Parameter Sets: Environment
+Aliases:
+
+Required: False
+Position: Named
+Default value: Reader
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -JitCredential
+Credential object from Get-UdeDbJit.
+Used in memory without CredentialManager.
+
+```yaml
+Type: PSObject
+Parameter Sets: Credential
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
@@ -105,9 +199,7 @@ Accept wildcard characters: False
 ```
 
 ### -AsExcelOutput
-Instruct the cmdlet to output all details directly to an Excel file.
-
-Will include all properties, including those not shown by default in the console output.
+Exports all result properties to an Excel file instead of returning rows.
 
 ```yaml
 Type: SwitchParameter
@@ -128,7 +220,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### System.Management.Automation.PSObject[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

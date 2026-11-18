@@ -1,7 +1,8 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
 schema: 2.0.0
 ---
 
@@ -18,11 +19,8 @@ Get-FscmOdataEntity [-EnvironmentId] <String> [[-Name] <String>] [-AsExcelOutput
 ```
 
 ## DESCRIPTION
-Retrieves entity metadata from the Finance and Operations /metadata/PublicEntities endpoint, returning schema information for each published OData entity.
-
-Results include the entity name, collection name, read-only state, configuration status, and joined lists of property names and navigation property names.
-
-Supports wildcard and exact matching against the Name and CollectionName (EntitySetName) fields.
+Reads the /metadata/PublicEntities endpoint and returns one object per OData entity.
+Each row carries identifiers and joined lists of fields.
 
 ## EXAMPLES
 
@@ -31,44 +29,49 @@ Supports wildcard and exact matching against the Name and CollectionName (Entity
 Get-FscmOdataEntity -EnvironmentId "ContosoEnv"
 ```
 
-This command retrieves metadata for all published OData entities in the environment "ContosoEnv".
+Lists every OData entity in the environment.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
 
 ### EXAMPLE 2
 ```
 Get-FscmOdataEntity -EnvironmentId "ContosoEnv" -Name "SysAADClients"
 ```
 
-This command retrieves metadata for the OData entity named "SysAADClients" from the environment "ContosoEnv".
+Finds one OData entity by exact name.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Name "SysAADClients" to match one entity.
 
 ### EXAMPLE 3
 ```
 Get-FscmOdataEntity -EnvironmentId "ContosoEnv" -Name "*Customer*"
 ```
 
-This command retrieves metadata for all OData entities whose Name or CollectionName contains "Customer" from the environment "ContosoEnv".
+Finds OData entities with a wildcard filter.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Name "*Customer*" to match many entities.
 
 ### EXAMPLE 4
 ```
 Get-FscmOdataEntity -EnvironmentId "ContosoEnv" -Name "CustomersV3"
 ```
 
-This command retrieves metadata for the OData entity with the CollectionName "CustomersV3" from the environment "ContosoEnv".
-
-The filter matches against both the entity Name and the CollectionName (EntitySetName).
+Finds OData entities by collection name.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Name "CustomersV3" to match the collection.
 
 ### EXAMPLE 5
 ```
 Get-FscmOdataEntity -EnvironmentId "ContosoEnv" -AsExcelOutput
 ```
 
-This command retrieves metadata for all published OData entities in the environment "ContosoEnv" and exports the results to an Excel file.
+Exports every OData entity to an Excel workbook.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -AsExcelOutput to write the rows to a workbook.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The ID of the environment to retrieve OData entity metadata from.
-
-Can be either the environment name, the environment GUID (PPAC) or the LCS environment ID.
+Environment name, environment GUID (PPAC), or LCS environment ID.
 
 ```yaml
 Type: String
@@ -83,13 +86,9 @@ Accept wildcard characters: False
 ```
 
 ### -Name
-The value to filter the results by.
+Filter on entity or collection name.
 
-Filters against the entity Name and the CollectionName (EntitySetName) fields - any match on either will include the record.
-
-Supports wildcard characters for flexible matching.
-
-Default value is "*", which returns all published OData entities.
+Default: *
 
 ```yaml
 Type: String
@@ -100,11 +99,11 @@ Required: False
 Position: 2
 Default value: *
 Accept pipeline input: False
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -AsExcelOutput
-Instructs the cmdlet to export the retrieved entity metadata to an Excel file.
+Exports the retrieved metadata to an Excel workbook.
 
 ```yaml
 Type: SwitchParameter
@@ -125,7 +124,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### D365Bap.Tools.FscmOdataEntity[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

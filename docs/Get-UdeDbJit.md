@@ -1,14 +1,14 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://github.com/d365collaborative/d365bap.tools/wiki/AOS-Capacity-Math
 schema: 2.0.0
 ---
 
 # Get-UdeDbJit
 
 ## SYNOPSIS
-Gets UDE database JIT access information for a specified environment.
+Requests temporary SQL credentials for one unified environment.
 
 ## SYNTAX
 
@@ -18,78 +18,43 @@ Get-UdeDbJit [-EnvironmentId] <String> [[-WhitelistIp] <String>] [[-Role] <Strin
 ```
 
 ## DESCRIPTION
-This function retrieves UDE database JIT access information for a specified environment.
+Requests JIT SQL access from Dataverse and waits for backend propagation.
+Credentials are returned in memory.
+Nothing is stored in CredentialManager or the SSMS cache.
 
 ## EXAMPLES
 
 ### EXAMPLE 1
 ```
-Get-UdeDbJit -EnvironmentId "env-123"
+$jit = Get-UdeDbJit -EnvironmentId "dev-environment"
 ```
 
-This will retrieve the JIT database access information for the specified environment ID.
-It will whitelist the public IP address of the machine running the command.
-It will assign the "Reader" role.
-It will use the default reason.
+Requests temporary read access without caching credentials.
+It uses -EnvironmentId to select exactly one environment.
+It uses the default -WhitelistIp to discover the public IP.
+It uses the default -Role Reader.
+It uses the default -Reason Administrative access via d365bap.tools.
+It uses the default -WaitSeconds 60 for backend propagation.
+It leaves -AsExcelOutput disabled by default and returns credentials in memory.
 
 ### EXAMPLE 2
 ```
-Get-UdeDbJit -EnvironmentId "env-123" -WhitelistIp "85.168.174.10"
+Get-UdeDbJit -EnvironmentId "dev-environment" -Role Writer -WhitelistIp "203.0.113.10" -Reason "Approved migration" -WaitSeconds 0
 ```
 
-This will retrieve the JIT database access information for the specified environment ID.
-It will whitelist the specified IP address "85.168.174.10".
-It will assign the "Reader" role.
-It will use the default reason.
-
-### EXAMPLE 3
-```
-Get-UdeDbJit -EnvironmentId "env-123" -Role "Writer"
-```
-
-This will retrieve the JIT database access information for the specified environment ID.
-It will whitelist the public IP address of the machine running the command.
-It will assign the "Writer" role.
-It will use the default reason.
-
-### EXAMPLE 4
-```
-Get-UdeDbJit -EnvironmentId "env-123" -Reason "Needed for data migration"
-```
-
-This will retrieve the JIT database access information for the specified environment ID.
-It will whitelist the public IP address of the machine running the command.
-It will assign the "Reader" role.
-It will use the specified reason "Needed for data migration".
-
-### EXAMPLE 5
-```
-Get-UdeDbJit -EnvironmentId "env-123" -WaitSeconds 60
-```
-
-This will retrieve the JIT database access information for the specified environment ID.
-It will wait 60 seconds for the credentials to propagate on the backend before returning them.
-This is the sane default and ensures that piped consumers like Set-UdeDbJitCache receive credentials that are ready to use.
-
-### EXAMPLE 6
-```
-Get-UnifiedEnvironment -EnvironmentId "env-123" | Get-UdeDbJit
-```
-
-This will retrieve the JIT database access information for the specified environment ID.
-It will whitelist the public IP address of the machine running the command.
-It will assign the "Reader" role.
-It will use the default reason.
-It will output all details directly to an Excel file.
+Requests write access with explicit firewall and audit settings.
+It uses -EnvironmentId to select exactly one environment.
+It uses -Role Writer to allow data changes.
+It uses -WhitelistIp to allow the specified IP.
+It uses -Reason for the access audit record.
+It uses -WaitSeconds 0; the caller must allow propagation before connecting.
+It leaves -AsExcelOutput disabled by default and returns credentials in memory.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The ID of the environment that you want to work against.
-
-Supports wildcard patterns.
-
-Can be either the environment name or the environment GUID.
+Environment name or GUID.
+Wildcards must match exactly one unified environment.
 
 ```yaml
 Type: String
@@ -104,15 +69,10 @@ Accept wildcard characters: False
 ```
 
 ### -WhitelistIp
-Ip address to whitelist for JIT database access.
+SQL firewall IP, range, or CIDR.
+Loopback discovers the public IP.
 
-Defaults to 127.0.0.1 - which will cause the function to determine the public IP address of the machine running the command.
-
-Supports single, range and CIDR notation.
-
-10.0.0.7 - single IP
-10.0.0.7-10.0.0.20 - range
-10.0.0.0/24 - CIDR notation
+Default: 127.0.0.1.
 
 ```yaml
 Type: String
@@ -127,11 +87,10 @@ Accept wildcard characters: False
 ```
 
 ### -Role
-The role to assign for JIT database access.
+SQL access role.
+Writer permits data changes.
 
-Can be either "Reader" or "Writer".
-
-Defaults to "Reader".
+Default: Reader.
 
 ```yaml
 Type: String
@@ -146,9 +105,9 @@ Accept wildcard characters: False
 ```
 
 ### -Reason
-The reason for requesting JIT database access.
+Audit reason for requesting SQL access.
 
-Defaults to "Administrative access via d365bap.tools".
+Default: Administrative access via d365bap.tools.
 
 ```yaml
 Type: String
@@ -163,12 +122,10 @@ Accept wildcard characters: False
 ```
 
 ### -WaitSeconds
-The time in seconds to wait after obtaining the JIT credentials, to allow them to propagate
-on the backend before the credentials are returned.
+Propagation wait in seconds before returning credentials.
+Zero skips the wait.
 
-Newly issued JIT credentials need up to 60 seconds to propagate before the SQL login accepts connections.
-
-Defaults to 60.
+Default: 60.
 
 ```yaml
 Type: Int32
@@ -183,9 +140,7 @@ Accept wildcard characters: False
 ```
 
 ### -AsExcelOutput
-Instruct the cmdlet to output all details directly to an Excel file.
-
-Will include all properties, including those not shown by default in the console output.
+Exports credentials, including the password, to Excel instead of returning them in memory.
 
 ```yaml
 Type: SwitchParameter
@@ -206,6 +161,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### D365Bap.Tools.UdeDatabaseJit[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

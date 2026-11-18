@@ -1,7 +1,8 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
 schema: 2.0.0
 ---
 
@@ -18,9 +19,8 @@ Get-FscmOdataAction [-EnvironmentId] <String> [[-Entity] <String>] [[-Name] <Str
 ```
 
 ## DESCRIPTION
-Retrieves action metadata from the Finance and Operations /metadata/PublicEntities endpoint, returning one object per OData action bound to an entity or an entity set.
-
-Results include the entity name, collection name, action name, binding kind, return type and a joined list of parameter names.
+Reads the /metadata/PublicEntities endpoint and returns one object per OData action.
+Each row carries identifiers, binding, return, and parameter details.
 
 ## EXAMPLES
 
@@ -29,36 +29,43 @@ Results include the entity name, collection name, action name, binding kind, ret
 Get-FscmOdataAction -EnvironmentId "ContosoEnv" -Entity "DataManagementEntity"
 ```
 
-This command retrieves all OData actions bound to the DataManagementEntity entity (GetApplicationBuildVersion, GetPlatformBuildVersion, GetApplicationVersion, query) from the environment "ContosoEnv".
+Lists actions bound to one entity.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Entity "DataManagementEntity" to pick the entity.
 
 ### EXAMPLE 2
 ```
 Get-FscmOdataAction -EnvironmentId "ContosoEnv" -Entity "DataManagementEntities" -Name "*Version*"
 ```
 
-This command retrieves all OData actions with "Version" in the name from the DataManagementEntities collection in the environment "ContosoEnv".
-The Entity filter matches both the entity Name and the CollectionName.
+Finds actions with a wildcard filter.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Entity "DataManagementEntities" to pick the collection.
+It uses -Name "*Version*" to match many actions.
 
 ### EXAMPLE 3
 ```
 Get-FscmOdataAction -EnvironmentId "ContosoEnv" -Name "*Version*"
 ```
 
-This command retrieves every OData action with "Version" in the name across all entities in the environment "ContosoEnv".
+Finds actions across every entity.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Name "*Version*" to match many actions.
 
 ### EXAMPLE 4
 ```
 Get-FscmOdataAction -EnvironmentId "ContosoEnv" -Entity "DataManagementEntity" -AsExcelOutput
 ```
 
-This command retrieves all OData actions of the DataManagementEntity entity in the environment "ContosoEnv" and exports the results to an Excel file.
+Exports actions for one entity to a workbook.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Entity "DataManagementEntity" to pick the entity.
+It uses -AsExcelOutput to write the rows to a workbook.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The ID of the environment to retrieve OData action metadata from.
-
-Can be either the environment name, the environment GUID (PPAC) or the LCS environment ID.
+Environment name, environment GUID (PPAC), or LCS environment ID.
 
 ```yaml
 Type: String
@@ -73,13 +80,9 @@ Accept wildcard characters: False
 ```
 
 ### -Entity
-The value to filter the results by.
+Filter on entity or collection value.
 
-Filters against the entity Name and the CollectionName (EntitySetName) fields - any match on either will include the entity's actions.
-
-Supports wildcard characters for flexible matching.
-
-Default value is "*", which returns actions from all published OData entities.
+Default: *
 
 ```yaml
 Type: String
@@ -90,17 +93,13 @@ Required: False
 Position: 2
 Default value: *
 Accept pipeline input: False
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -Name
-The value to filter the results by.
+Filter on action value.
 
-Filters against the action Name field.
-
-Supports wildcard characters for flexible matching.
-
-Default value is "*", which returns all actions of the selected entities.
+Default: *
 
 ```yaml
 Type: String
@@ -111,11 +110,11 @@ Required: False
 Position: 3
 Default value: *
 Accept pipeline input: False
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -AsExcelOutput
-Instructs the cmdlet to export the retrieved action metadata to an Excel file.
+Exports the retrieved metadata to an Excel workbook.
 
 ```yaml
 Type: SwitchParameter
@@ -136,7 +135,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### D365Bap.Tools.FscmOdataAction[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

@@ -1,7 +1,7 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://github.com/d365collaborative/d365bap.tools/wiki/AOS-Capacity-Math
 schema: 2.0.0
 ---
 
@@ -18,10 +18,8 @@ Invoke-FscmRestService [-EnvironmentId] <String> [-Endpoint] <String> [[-Method]
 ```
 
 ## DESCRIPTION
-Calls a custom service operation exposed via the FSCM REST services endpoint (/api/services).
-
-The caller supplies the full service path (ServiceGroup/Service/Operation) as the Endpoint,
-and an optional pre-structured JSON payload for POST operations.
+Sends an authenticated request to a custom service operation in
+Finance and Operations and returns the response object.
 
 ## EXAMPLES
 
@@ -30,14 +28,20 @@ and an optional pre-structured JSON payload for POST operations.
 Invoke-FscmRestService -EnvironmentId "eec2c631-a74f-4f7c-b5a4-67d0ee4c0b3c" -Endpoint "MyServiceGroup/MyService/GetData"
 ```
 
-This will call the GetData operation using the default Post method, without a payload.
+Calls the operation with the default POST method and no payload.
+It uses -EnvironmentId to select the target environment.
+It uses -Endpoint to address the service operation.
+It uses the default -Method Post to send a POST request.
 
 ### EXAMPLE 2
 ```
 Invoke-FscmRestService -EnvironmentId "eec2c631-a74f-4f7c-b5a4-67d0ee4c0b3c" -Endpoint "MyServiceGroup/MyService/GetData" -Method Get
 ```
 
-This will call the GetData operation using the default Get method, without a payload.
+Calls the operation with a GET request.
+It uses -EnvironmentId to select the target environment.
+It uses -Endpoint to address the service operation.
+It uses -Method Get to send a GET request.
 
 ### EXAMPLE 3
 ```
@@ -45,14 +49,16 @@ $payload = '{"_contract": {"CustomerAccount": "US-001"}}'
 PS C:\> Invoke-FscmRestService -EnvironmentId "eec2c631-a74f-4f7c-b5a4-67d0ee4c0b3c" -Endpoint "MyServiceGroup/MyService/GetCustomer" -Payload $payload
 ```
 
-This will call the GetCustomer operation using POST and pass the structured JSON payload to the service.
+Sends a structured JSON payload with the default POST method.
+It uses -EnvironmentId to select the target environment.
+It uses -Endpoint to address the service operation.
+It uses -Payload $payload to send the request body.
+It uses the default -Method Post to send a POST request.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The id of the environment you want to target.
-
-This can be obtained from the Get-BapEnvironment cmdlet.
+Environment name, environment GUID (PPAC), or LCS environment ID.
 
 ```yaml
 Type: String
@@ -67,10 +73,7 @@ Accept wildcard characters: False
 ```
 
 ### -Endpoint
-The full path to the service operation, in the format: ServiceGroup/Service/Operation.
-
-E.g.
-MyServiceGroup/MyService/MyOperation
+Service operation path in the form ServiceGroup/Service/Operation.
 
 ```yaml
 Type: String
@@ -85,11 +88,9 @@ Accept wildcard characters: False
 ```
 
 ### -Method
-The HTTP method to use when calling the service operation.
+HTTP method used for the call: Get or Post.
 
-Valid values are: Get, Post
-
-Defaults to: Post
+Default: Post
 
 ```yaml
 Type: String
@@ -104,9 +105,7 @@ Accept wildcard characters: False
 ```
 
 ### -Payload
-The raw JSON payload to send with a POST request, fully structured as expected by the service operation.
-
-Not required for GET requests.
+Raw JSON request body sent with a POST call.
 
 ```yaml
 Type: String
@@ -127,7 +126,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### System.Management.Automation.PSObject
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

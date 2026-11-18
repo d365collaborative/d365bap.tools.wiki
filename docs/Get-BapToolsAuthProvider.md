@@ -1,7 +1,8 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
 schema: 2.0.0
 ---
 
@@ -17,9 +18,7 @@ Get-BapToolsAuthProvider [-ProgressAction <ActionPreference>] [<CommonParameters
 ```
 
 ## DESCRIPTION
-This function retrieves the currently configured token minting
-provider: AzAccount (default, via the Az.Accounts PowerShell
-module) or AzCli (via the Azure CLI, \`az\`).
+Returns the configured token minting provider: AzAccount via Az.Accounts by default, or AzCli via the Azure CLI.
 
 ## EXAMPLES
 
@@ -28,7 +27,7 @@ module) or AzCli (via the Azure CLI, \`az\`).
 Get-BapToolsAuthProvider
 ```
 
-This will return the currently configured token minting provider.
+Returns the currently configured token minting provider.
 
 ## PARAMETERS
 

@@ -1,7 +1,7 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://github.com/d365collaborative/d365bap.tools/wiki/AOS-Capacity-Math
 schema: 2.0.0
 ---
 
@@ -27,23 +27,26 @@ Gets the UDE environment modules for a specified environment.
 Get-UnifiedEnvironmentModule -EnvironmentId "env-123"
 ```
 
-This will retrieve all UDE environment modules for the specified environment id.
+It retrieves all UDE environment modules for the environment id.
+It uses -EnvironmentId "env-123" to select the environment.
 
 ### EXAMPLE 2
 ```
 Get-UnifiedEnvironmentModule -EnvironmentId "env-123" -LatestOnly
 ```
 
-This will retrieve only the latest UDE environment module for the specified environment id.
-It is based on the modified date.
+It retrieves only the latest UDE environment module for the environment.
+It uses -EnvironmentId "env-123" to select the environment.
+It uses -LatestOnly to keep the module with the newest modified date.
 
 ### EXAMPLE 3
 ```
 Get-UnifiedEnvironmentModule -EnvironmentId "env-123" -AsExcelOutput
 ```
 
-This will retrieve all UDE environment modules for the specified environment id.
-Will output all details into an Excel file, that will auto open on your machine.
+It retrieves all UDE environment modules for the environment id.
+It uses -EnvironmentId "env-123" to select the environment.
+It uses -AsExcelOutput to write the results into an Excel file.
 
 ## PARAMETERS
 
@@ -101,7 +104,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### D365Bap.Tools.UdeEnvironmentModule[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

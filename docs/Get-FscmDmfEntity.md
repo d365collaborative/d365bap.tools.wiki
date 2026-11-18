@@ -1,7 +1,8 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
 schema: 2.0.0
 ---
 
@@ -18,11 +19,8 @@ Get-FscmDmfEntity [-EnvironmentId] <String> [[-Name] <String>] [-AsExcelOutput]
 ```
 
 ## DESCRIPTION
-Retrieves entity metadata from the Finance and Operations /Metadata/DataEntities endpoint, returning schema information for each Data Management Framework (DMF) entity.
-
-Results include the entity name, public entity name, public collection name, category, and a joined list of field names.
-
-Supports wildcard and exact matching against the Name, PublicEntityName, and PublicCollectionName fields.
+Reads the /Metadata/DataEntities endpoint and returns one object per DMF entity.
+Each row carries identifiers, category, and a joined list of fields.
 
 ## EXAMPLES
 
@@ -31,44 +29,49 @@ Supports wildcard and exact matching against the Name, PublicEntityName, and Pub
 Get-FscmDmfEntity -EnvironmentId "ContosoEnv"
 ```
 
-This command retrieves metadata for all DMF entities in the environment "ContosoEnv".
+Lists every DMF entity in the environment.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
 
 ### EXAMPLE 2
 ```
 Get-FscmDmfEntity -EnvironmentId "ContosoEnv" -Name "CustCustomerV3Entity"
 ```
 
-This command retrieves metadata for the DMF entity named "CustCustomerV3Entity" from the environment "ContosoEnv".
+Finds one DMF entity by exact name.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Name "CustCustomerV3Entity" to match one entity.
 
 ### EXAMPLE 3
 ```
 Get-FscmDmfEntity -EnvironmentId "ContosoEnv" -Name "*Customer*"
 ```
 
-This command retrieves metadata for all DMF entities whose Name, PublicEntityName, or PublicCollectionName contains "Customer" from the environment "ContosoEnv".
+Finds DMF entities with a wildcard filter.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Name "*Customer*" to match many entities.
 
 ### EXAMPLE 4
 ```
 Get-FscmDmfEntity -EnvironmentId "ContosoEnv" -Name "CustomersV3"
 ```
 
-This command retrieves metadata for the DMF entity with the PublicCollectionName "CustomersV3" from the environment "ContosoEnv".
-
-The filter matches against the entity Name, PublicEntityName, and PublicCollectionName fields.
+Finds DMF entities by public collection name.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Name "CustomersV3" to match the collection.
 
 ### EXAMPLE 5
 ```
 Get-FscmDmfEntity -EnvironmentId "ContosoEnv" -AsExcelOutput
 ```
 
-This command retrieves metadata for all DMF entities in the environment "ContosoEnv" and exports the results to an Excel file.
+Exports every DMF entity to an Excel workbook.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -AsExcelOutput to write the rows to a workbook.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The ID of the environment to retrieve DMF entity metadata from.
-
-Can be either the environment name, the environment GUID (PPAC) or the LCS environment ID.
+Environment name, environment GUID (PPAC), or LCS environment ID.
 
 ```yaml
 Type: String
@@ -83,13 +86,9 @@ Accept wildcard characters: False
 ```
 
 ### -Name
-The value to filter the results by.
+Filter on entity, public entity, or public collection name.
 
-Filters against the entity Name, PublicEntityName, and PublicCollectionName fields - any match on any of the three will include the record.
-
-Supports wildcard characters for flexible matching.
-
-Default value is "*", which returns all DMF entities.
+Default: *
 
 ```yaml
 Type: String
@@ -100,11 +99,11 @@ Required: False
 Position: 2
 Default value: *
 Accept pipeline input: False
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -AsExcelOutput
-Instructs the cmdlet to export the retrieved entity metadata to an Excel file.
+Exports the retrieved metadata to an Excel workbook.
 
 ```yaml
 Type: SwitchParameter
@@ -125,7 +124,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### D365Bap.Tools.FscmDmfEntity[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 

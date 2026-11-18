@@ -1,14 +1,15 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version:
+online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
+https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
 schema: 2.0.0
 ---
 
 # Get-FscmSecurityRole
 
 ## SYNOPSIS
-Get information about Finance and Operations security roles in a given environment.
+Get security roles from a Finance and Operations environment.
 
 ## SYNTAX
 
@@ -18,8 +19,8 @@ Get-FscmSecurityRole [-EnvironmentId] <String> [[-Name] <String>] [-AsExcelOutpu
 ```
 
 ## DESCRIPTION
-This cmdlet retrieves information about Finance and Operations security roles in a given environment.
-It allows filtering by role name or ID, and exporting the results to Excel.
+Reads the SecurityRoles endpoint and returns one object per role.
+Each row carries identifiers and license details.
 
 ## EXAMPLES
 
@@ -28,29 +29,32 @@ It allows filtering by role name or ID, and exporting the results to Excel.
 Get-FscmSecurityRole -EnvironmentId "ContosoEnv" -Name "System Administrator"
 ```
 
-This command retrieves the Finance and Operations security role with the name "System Administrator" from the environment "ContosoEnv" and displays its information in the console.
+Finds one role by exact value.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Name "System Administrator" to match one role.
 
 ### EXAMPLE 2
 ```
-Get-FscmSecurityRole -EnvironmentId "ContosoEnv" -Name "*sys*admin*"
+Get-FscmSecurityRole -EnvironmentId "ContosoEnv" -Name "*admin*"
 ```
 
-This command retrieves all Finance and Operations security roles with names matching "*sys*admin*" from the environment "ContosoEnv" and displays their information in the console.
+Finds roles with a wildcard filter.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -Name "*admin*" to match many roles.
 
 ### EXAMPLE 3
 ```
 Get-FscmSecurityRole -EnvironmentId "ContosoEnv" -AsExcelOutput
 ```
 
-This command retrieves all Finance and Operations security roles from the environment "ContosoEnv".
-It will export the information to an Excel file.
+Exports every role to an Excel workbook.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -AsExcelOutput to write the rows to a workbook.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The ID of the environment to retrieve security roles from.
-
-Can be either the environment name, the environment GUID (PPAC) or the LCS environment ID.
+Environment name, environment GUID (PPAC), or LCS environment ID.
 
 ```yaml
 Type: String
@@ -65,26 +69,24 @@ Accept wildcard characters: False
 ```
 
 ### -Name
-The name or ID of the security role to retrieve.
+Filter on role identifier or role value.
 
-Can be either the role name or the role ID.
-
-Supports wildcard characters for flexible matching.
+Default: *
 
 ```yaml
 Type: String
 Parameter Sets: (All)
-Aliases: Role
+Aliases:
 
 Required: False
 Position: 2
 Default value: *
 Accept pipeline input: False
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -AsExcelOutput
-Instructs the cmdlet to export the retrieved security role information to an Excel file.
+Exports the retrieved metadata to an Excel workbook.
 
 ```yaml
 Type: SwitchParameter
@@ -105,7 +107,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object[]
+### D365Bap.Tools.FscmRole[]
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 
