@@ -8,34 +8,33 @@ schema: 2.0.0
 # Invoke-PpePublishAllCustomizations
 
 ## SYNOPSIS
-Start the publish all customizations process for a given environment.
+Publishes all customizations in a Dataverse environment.
 
 ## SYNTAX
 
 ```
-Invoke-PpePublishAllCustomizations [-EnvironmentId] <String> [-ProgressAction <ActionPreference>]
- [<CommonParameters>]
+Invoke-PpePublishAllCustomizations [-EnvironmentId] <String> [-ShowProgress]
+ [-ProgressAction <ActionPreference>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-This cmdlet starts the publish all customizations process for a given Power Platform environment.
-
-Can be helpful to run this cmdlet after importing a solution to make sure all customizations are published and ready to use.
+Waits for publishing to finish.
+With progress enabled, it reports the publish job ID and status.
 
 ## EXAMPLES
 
 ### EXAMPLE 1
 ```
-Invoke-PpePublishAllCustomizations -EnvironmentId "eec2c11a-a4c7-4e1d-b8ed-f62acc9c74c6"
+Invoke-PpePublishAllCustomizations -EnvironmentId 'Contoso Demo' -ShowProgress
 ```
 
-This will start the publish all customizations process for the environment with the id "eec2c11a-a4c7-4e1d-b8ed-f62acc9c74c6".
-It will fail if any internal error occurs during the publish process, otherwise it will complete silently.
+It uses -EnvironmentId to select Contoso Demo.
+It uses -ShowProgress to display the job status while publishing.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The id of the environment that you want to work against
+The environment name or ID accepted by Get-BapEnvironment.
 
 ```yaml
 Type: String
@@ -49,6 +48,21 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -ShowProgress
+Shows the job ID and polls its status every 15 seconds for up to 60 minutes.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### CommonParameters
 This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
@@ -56,7 +70,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### System.Void
 ## NOTES
-Author: Mötz Jensen (@Splaxi)
 
 ## RELATED LINKS
