@@ -1,7 +1,7 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version: https://learn.microsoft.com/en-us/rest/api/power-platform/authorization/role-based-access-control/delete-role-assignment
+online version:
 schema: 2.0.0
 ---
 

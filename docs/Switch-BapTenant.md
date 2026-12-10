@@ -1,7 +1,7 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version: https://learn.microsoft.com/en-us/rest/api/power-platform/authorization/role-based-access-control/delete-role-assignment
+online version:
 schema: 2.0.0
 ---
 
@@ -27,6 +27,7 @@ Switch-BapTenant -Id "Contoso"
 ```
 
 Switches to the Contoso tenant, prompting for login when needed.
+It uses -Id Contoso.
 
 ### EXAMPLE 2
 ```
@@ -34,11 +35,14 @@ Switch-BapTenant -Id "Contoso" -Force
 ```
 
 Switches to Contoso and always prompts for login.
+It uses -Id Contoso.
+It uses -Force to prompt for login even with a valid token.
 
 ## PARAMETERS
 
 ### -Id
-The ID of the BAP tenant to switch to.
+The ID of the saved BAP tenant to switch to.
+Must not be empty.
 
 ```yaml
 Type: String
@@ -74,7 +78,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### System.Void
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 
 ## RELATED LINKS
+
+[about_d365bap.tools.Tenants]()

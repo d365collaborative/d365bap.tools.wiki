@@ -1,7 +1,7 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version: https://learn.microsoft.com/en-us/rest/api/power-platform/authorization/role-based-access-control/delete-role-assignment
+online version:
 schema: 2.0.0
 ---
 
@@ -18,10 +18,9 @@ Set-FscmUserAccess [-EnvironmentId] <String> [-User] <String[]> [-Enabled] [-Pro
 ```
 
 ## DESCRIPTION
-Updates the Enabled flag on one or more users in the SystemUsers OData endpoint of a Dynamics 365 Finance & Operations (FSCM) environment.
+Updates the access flag for accounts in the SystemUsers OData endpoint of a Dynamics 365 Finance & Operations (FSCM) environment.
 
-Users can be identified by their FscmUserId, UPN, alias, email address, or display name.
-Use -Enabled to grant access; omit it (or use -Enabled:$false) to revoke access.
+Each account is matched by FscmUserId, UPN, alias, email address, or display name.
 
 ## EXAMPLES
 
@@ -30,28 +29,37 @@ Use -Enabled to grant access; omit it (or use -Enabled:$false) to revoke access.
 Set-FscmUserAccess -EnvironmentId "eec2c631-a3ec-4b02-8ebc-b67f89e77ba0" -User "john.doe@contoso.com" -Enabled
 ```
 
-Enables user john.doe@contoso.com in the specified environment.
+Enables the account in the specified environment.
+It uses -EnvironmentId eec2c631-a3ec-4b02-8ebc-b67f89e77ba0.
+It uses -User john.doe@contoso.com.
+It uses -Enabled to grant access.
 
 ### EXAMPLE 2
 ```
 Set-FscmUserAccess -EnvironmentId "eec2c631-a3ec-4b02-8ebc-b67f89e77ba0" -User "john.doe@contoso.com"
 ```
 
-Disables user john.doe@contoso.com in the specified environment.
+Disables the account in the specified environment.
+It uses -EnvironmentId eec2c631-a3ec-4b02-8ebc-b67f89e77ba0.
+It uses -User john.doe@contoso.com.
+It omits -Enabled, so the account is disabled.
 
 ### EXAMPLE 3
 ```
 Set-FscmUserAccess -EnvironmentId "eec2c631-a3ec-4b02-8ebc-b67f89e77ba0" -User "john.doe@contoso.com","jane.doe@contoso.com" -Enabled
 ```
 
-Enables both john.doe and jane.doe in the specified environment.
+Enables two accounts in the specified environment.
+It uses -EnvironmentId eec2c631-a3ec-4b02-8ebc-b67f89e77ba0.
+It uses -User for both accounts.
+It uses -Enabled to grant access.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The id of the environment you want to update users in.
+The id of the environment to update.
 
-This can be obtained from the Get-BapEnvironment cmdlet.
+Get valid ids from Get-BapEnvironment.
 
 ```yaml
 Type: String
@@ -66,10 +74,8 @@ Accept wildcard characters: False
 ```
 
 ### -User
-The user(s) to update.
-
-Accepts one or more identifiers per user.
-Each value is matched against: FscmUserId, UPN, alias, email address, and display name - in that order.
+One or more users.
+Each value matches FscmUserId, UPN, alias, email, or name, in that order.
 
 ```yaml
 Type: String[]
@@ -84,9 +90,9 @@ Accept wildcard characters: False
 ```
 
 ### -Enabled
-Switch to enable the user account(s).
+Switch to enable the account.
 
-Omit this switch (default) to disable the user account(s).
+Omit it (default) to disable the account.
 
 ```yaml
 Type: SwitchParameter
@@ -107,7 +113,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### System.Void
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 
 ## RELATED LINKS
+
+[about_d365bap.tools.Fscm]()

@@ -8,7 +8,7 @@ schema: 2.0.0
 # Add-FscmUser
 
 ## SYNOPSIS
-Add a user to a Finance and Operations environment and assign them a security role.
+Add a user to a Finance and Operations environment and assign a security role.
 
 ## SYNTAX
 
@@ -18,8 +18,8 @@ Add-FscmUser [-EnvironmentId] <String> [-User] <String> [[-Role] <String>] [-Rem
 ```
 
 ## DESCRIPTION
-This cmdlet adds a user to a Finance and Operations environment and assigns them a security role.
-It retrieves the user information from Azure AD / Entra ID based on the provided user identifier, creates or updates the user in the Finance and Operations environment, and assigns the specified security role to the user.
+Looks up the person in Entra ID, creates or updates the matching account in a Finance and Operations environment, and assigns the requested access.
+A failed create, update, or assignment stops the command with a warning.
 
 ## EXAMPLES
 
@@ -28,32 +28,39 @@ It retrieves the user information from Azure AD / Entra ID based on the provided
 Add-FscmUser -EnvironmentId "ContosoEnv" -User "john.doe"
 ```
 
-This command adds the user with the user name "john.doe" to the environment "ContosoEnv".
-It will assign the default security role "System user".
+Adds john.doe to ContosoEnv with the default role.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -User "john.doe" to identify the person.
+It uses the default -Role "System user".
+It leaves -RemapExisting off, so an existing account is skipped.
 
 ### EXAMPLE 2
 ```
 Add-FscmUser -EnvironmentId "ContosoEnv" -User "john.doe" -Role "Sales tax manager"
 ```
 
-This command adds the user with the user name "john.doe" to the environment "ContosoEnv".
-It will assign the security role "Sales tax manager".
+Adds john.doe to ContosoEnv and assigns the Sales tax manager role.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -User "john.doe" to identify the person.
+It uses -Role "Sales tax manager" to pick the security role.
+It leaves -RemapExisting off, so an existing account is skipped.
 
 ### EXAMPLE 3
 ```
 Add-FscmUser -EnvironmentId "ContosoEnv" -User "john.doe" -RemapExisting
 ```
 
-This command adds the user with the user name "john.doe" to the environment "ContosoEnv".
-If a user with the same UserId as "john.doe" already exists in the environment, it will remap the existing user to the new UPN.
-It will assign the default security role "System user".
+Adds john.doe to ContosoEnv and remaps an existing account.
+It uses -EnvironmentId to select the "ContosoEnv" environment.
+It uses -User "john.doe" to identify the person.
+It uses the default -Role "System user".
+It uses -RemapExisting to remap the account with the same UserId.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The ID of the environment to add the user to.
-
-Can be either the environment name, the environment GUID (PPAC) or the LCS environment ID.
+Environment name, PPAC GUID, or LCS ID.
+Stops with an error when no environment matches.
 
 ```yaml
 Type: String
@@ -68,9 +75,8 @@ Accept wildcard characters: False
 ```
 
 ### -User
-The name or ID of the user to add to the environment.
-
-Can be either the user name, user ID or user principal name (UPN).
+The person to add, by user name, user ID, or UPN.
+Falls back to UPN when mail is empty.
 
 ```yaml
 Type: String
@@ -85,15 +91,14 @@ Accept wildcard characters: False
 ```
 
 ### -Role
-The security role to assign to the user.
+Security role to assign, by name or ID.
 
-Can be either the role name or role ID.
-If not specified, the default role "System user" will be assigned.
+Default: System user
 
 ```yaml
 Type: String
 Parameter Sets: (All)
-Aliases: RoleName
+Aliases:
 
 Required: False
 Position: 3
@@ -103,11 +108,7 @@ Accept wildcard characters: False
 ```
 
 ### -RemapExisting
-Instructs the function to remap existing users to the specified security role.
-
-If a user is not found in the Finance and Operations environment based on the UPN, but a user with the same UserId exists, the function will - by default - skip the user.
-
-If this switch is used, it will remap the existing user to the new UPN and assign the specified security role.
+Remaps an existing account with the same UserId to the new UPN instead of skipping it.
 
 ```yaml
 Type: SwitchParameter
@@ -128,7 +129,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### System.Void
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 
 ## RELATED LINKS
+
+[about_d365bap.tools.Fscm]()

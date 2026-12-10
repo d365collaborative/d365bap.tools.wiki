@@ -1,7 +1,7 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version: https://github.com/d365collaborative/d365bap.tools/wiki/AOS-Capacity-Math
+online version:
 schema: 2.0.0
 ---
 
@@ -18,7 +18,9 @@ Invoke-FscmDmfEntityMetadataRefresh [-EnvironmentId] <String> [-ProgressAction <
 ```
 
 ## DESCRIPTION
-Invokes the InitializeDataManagement OData action on the DataManagementDefinitionGroups entity, which refreshes all Data Management Framework (DMF) entities in the Finance and Operations environment.
+Invokes the InitializeDataManagement OData action on the DataManagementDefinitionGroups entity, which refreshes all DMF entity metadata in the Finance and Operations environment.
+The environment must exist.
+A failed request stops with a warning.
 
 ## EXAMPLES
 
@@ -27,14 +29,14 @@ Invokes the InitializeDataManagement OData action on the DataManagementDefinitio
 Invoke-FscmDmfEntityMetadataRefresh -EnvironmentId "ContosoEnv"
 ```
 
-This command refreshes all DMF entity metadata in the environment "ContosoEnv".
+Refreshes all DMF entity metadata in the environment.
+It uses -EnvironmentId "ContosoEnv" to select the environment.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The ID of the environment to refresh DMF entity metadata in.
-
-Can be either the environment name, the environment GUID (PPAC) or the LCS environment ID.
+Environment name, environment GUID (PPAC), or LCS environment ID.
+Must not be empty.
 
 ```yaml
 Type: String
@@ -55,7 +57,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### System.Void
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 
 ## RELATED LINKS
+
+[about_d365bap.tools.Fscm]()

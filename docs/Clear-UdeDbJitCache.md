@@ -1,8 +1,7 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version: https://learn.microsoft.com/en-us/power-platform/admin/programmability-tutorial-rbac-role-assignment?tabs=PowerShell
-https://learn.microsoft.com/en-us/power-platform/admin/programmability-authentication-v2?tabs=powershell%2Cpowershell-interactive%2Cpowershell-confidential
+online version:
 schema: 2.0.0
 ---
 
@@ -18,7 +17,8 @@ Clear-UdeDbJitCache [-Force] [-ProgressAction <ActionPreference>] [<CommonParame
 ```
 
 ## DESCRIPTION
-This function clears the Just-In-Time (JIT) cache for the UDE database by removing expired credentials and resetting the cache configuration.
+Removes expired JIT cache entries and their stored SSMS credentials.
+It can also reset the cache and remove the stored credentials for Spartan jit users.
 
 ## EXAMPLES
 
@@ -27,19 +27,20 @@ This function clears the Just-In-Time (JIT) cache for the UDE database by removi
 Clear-UdeDbJitCache
 ```
 
-This will clear all expired JIT database access credentials from the local cache.
+It removes stored SSMS credentials for expired JIT entries.
 
 ### EXAMPLE 2
 ```
 Clear-UdeDbJitCache -Force
 ```
 
-This will clear all JIT database access credentials from the local cache, regardless of their expiration status.
+It uses -Force to reset the JIT cache.
+It removes stored SSMS credentials for Spartan jit users.
 
 ## PARAMETERS
 
 ### -Force
-Instructs the function to clear all cached JIT credentials regardless of their expiration status.
+Resets the JIT cache and removes stored SSMS credentials for Spartan jit users.
 
 ```yaml
 Type: SwitchParameter
@@ -60,7 +61,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### System.Void
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 
 ## RELATED LINKS
+
+[about_d365bap.tools.Ude]()

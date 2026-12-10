@@ -151,9 +151,9 @@ This is when one is working directly against the Dynamics 365 ERP environment. H
 | Command | Description |
 | --- | --- |
 | [Add-FscmEntraApplication](Add-FscmEntraApplication) | Add a registered Entra (AAD) application to a Finance and Operations environment. |
-| [Add-FscmSecurityRoleMember](Add-FscmSecurityRoleMember) | Enables assignment of a user to a security role in the Dynamics 365 ERP environment. |
-| [Add-FscmUser](Add-FscmUser) | Add a user to a Finance and Operations environment and assign them a security role. |
-| [Add-FscmUserFromSecurityGroup](Add-FscmUserFromSecurityGroup) | Enables creation of users from an Entra Security Group in the Dynamics 365 ERP environment. |
+| [Add-FscmSecurityRoleMember](Add-FscmSecurityRoleMember) | Assigns one or more security roles to a member in a Dynamics 365 ERP environment. |
+| [Add-FscmUser](Add-FscmUser) | Add a user to a Finance and Operations environment and assign a security role. |
+| [Add-FscmUserFromSecurityGroup](Add-FscmUserFromSecurityGroup) | Creates users from an Entra group and assigns them a security role. |
 | [Get-FscmDmfEntity](Get-FscmDmfEntity) | Get DMF entity metadata from a Finance and Operations environment. |
 | [Get-FscmEntraApplication](Get-FscmEntraApplication) | Get Entra registered applications from a Finance and Operations environment. |
 | [Get-FscmEnvironmentVersion](Get-FscmEnvironmentVersion) | Get version numbers from a Finance and Operations environment. |

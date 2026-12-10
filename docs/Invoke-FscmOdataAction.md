@@ -1,7 +1,7 @@
 ﻿---
 external help file: d365bap.tools-help.xml
 Module Name: d365bap.tools
-online version: https://github.com/d365collaborative/d365bap.tools/wiki/AOS-Capacity-Math
+online version:
 schema: 2.0.0
 ---
 
@@ -19,10 +19,9 @@ Invoke-FscmOdataAction [-EnvironmentId] <String> [-Entity] <String> [-Name] <Str
 ```
 
 ## DESCRIPTION
-Calls an OData action exposed via the FSCM OData endpoint (/data).
-
-The caller supplies the entity (Name or CollectionName) as the Entity, the action as the Name,
-and an optional pre-structured JSON payload for POST operations.
+Posts to the FSCM OData endpoint (/data) and returns the action result.
+The binding and argument namespace come from live metadata.
+A missing environment stops with an error; a non-2xx response stops with a warning.
 
 ## EXAMPLES
 
@@ -31,35 +30,46 @@ and an optional pre-structured JSON payload for POST operations.
 Invoke-FscmOdataAction -EnvironmentId "ContosoEnv" -Entity "DataManagementEntities" -Name "GetApplicationBuildVersion"
 ```
 
-This will call the GetApplicationBuildVersion action bound to the DataManagementEntities entity set, which takes no input parameters.
+Calls GetApplicationBuildVersion on the DataManagementEntities entity set with no input.
+It uses -EnvironmentId to select the target environment.
+It uses -Entity to select the entity set.
+It uses -Name to select the action.
 
 ### EXAMPLE 2
 ```
 (Invoke-FscmOdataAction -EnvironmentId "ContosoEnv" -Entity "DataManagementEntity" -Name "GetPlatformBuildVersion").value
 ```
 
-This will call the GetPlatformBuildVersion action (the Entity parameter accepts the entity Name as well as the collection name) and output the returned version string from the OData wrapper object.
+Calls GetPlatformBuildVersion and reads the version from the OData wrapper.
+It uses -EnvironmentId to select the target environment.
+It uses -Entity to accept the entity Name instead of the set name.
+It uses -Name to select the action.
 
 ### EXAMPLE 3
 ```
 Invoke-FscmOdataAction -EnvironmentId "ContosoEnv" -Entity "DataManagementDefinitionGroups" -Name "GetExecutionSummaryPageUrl" -Parameters @{ executionId = "ABC123" }
 ```
 
-This will call the GetExecutionSummaryPageUrl action with the executionId input parameter supplied as a hashtable.
+It uses -EnvironmentId to select the target environment.
+It uses -Entity to select the entity set.
+It uses -Name to select the action.
+It uses -Parameters to send executionId as a hashtable.
 
 ### EXAMPLE 4
 ```
 Invoke-FscmOdataAction -EnvironmentId "ContosoEnv" -Entity "DataManagementDefinitionGroups" -Name "GetExecutionSummaryPageUrl" -Payload '{"executionId":"ABC123"}'
 ```
 
-This will call the GetExecutionSummaryPageUrl action with a raw JSON payload.
+It uses -EnvironmentId to select the target environment.
+It uses -Entity to select the entity set.
+It uses -Name to select the action.
+It uses -Payload to send the JSON body unchanged.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The id of the environment you want to target.
-
-This can be obtained from the Get-BapEnvironment cmdlet.
+Environment name, GUID, or LCS id to target.
+Stops with an error when nothing matches.
 
 ```yaml
 Type: String
@@ -74,10 +84,8 @@ Accept wildcard characters: False
 ```
 
 ### -Entity
-The OData entity to invoke the action on, either the entity Name or the CollectionName (entity set name).
-
-E.g.
-"DataManagementEntity" or "DataManagementEntities"
+OData entity Name or EntitySetName, e.g.
+DataManagementEntity.
 
 ```yaml
 Type: String
@@ -92,10 +100,8 @@ Accept wildcard characters: False
 ```
 
 ### -Name
-The name of the OData action to invoke.
-
-E.g.
-"GetApplicationBuildVersion"
+OData action Name to invoke, e.g.
+GetApplicationBuildVersion.
 
 ```yaml
 Type: String
@@ -110,12 +116,9 @@ Accept wildcard characters: False
 ```
 
 ### -EntityKey
-The key of a single entity instance, used only for actions bound to an entity instance (BindingKind BoundToEntityInstance).
-
-This is the content inside the parentheses of the OData resource path, e.g.
-"DataAreaId='USMF',JournalNumber='123'".
-
-Not used for actions bound to an entity set (BindingKind BoundToEntitySet).
+Entity instance key, e.g.
+DataAreaId='USMF'.
+Ignored for entity-set actions.
 
 ```yaml
 Type: String
@@ -130,12 +133,7 @@ Accept wildcard characters: False
 ```
 
 ### -Parameters
-The action input parameters (excluding the binding parameter) as a hashtable, e.g.
-@{ executionId = "ABC123" }.
-
-Cannot be combined with the Payload parameter.
-
-Omit both Parameters and Payload when the action takes no input parameters - an empty JSON object ({}) is sent.
+Action input as a hashtable; cannot be combined with Payload.
 
 ```yaml
 Type: Hashtable
@@ -150,14 +148,9 @@ Accept wildcard characters: False
 ```
 
 ### -Payload
-The raw JSON payload to send with the POST request, fully structured as expected by the OData action (excluding the binding parameter).
-
-E.g.
-'{"executionId":"ABC123"}'
-
-Cannot be combined with the Parameters parameter.
-
-Omit both Parameters and Payload when the action takes no input parameters - an empty JSON object ({}) is sent.
+Raw JSON body, e.g.
+'{"executionId":"ABC123"}'.
+Cannot be combined with Parameters.
 
 ```yaml
 Type: String
@@ -172,7 +165,7 @@ Accept wildcard characters: False
 ```
 
 ### -CrossCompany
-Instructs the cmdlet to append "cross-company=true" to the request, invoking the action across all legal entities.
+Append cross-company=true so the action runs across legal entities.
 
 ```yaml
 Type: SwitchParameter
@@ -193,8 +186,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### System.Object
+### System.Management.Automation.PSObject
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 
 ## RELATED LINKS
+
+[about_d365bap.tools.Fscm]()

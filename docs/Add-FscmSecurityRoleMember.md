@@ -8,7 +8,7 @@ schema: 2.0.0
 # Add-FscmSecurityRoleMember
 
 ## SYNOPSIS
-Enables assignment of a user to a security role in the Dynamics 365 ERP environment.
+Assigns one or more security roles to a member in a Dynamics 365 ERP environment.
 
 ## SYNTAX
 
@@ -18,7 +18,8 @@ Add-FscmSecurityRoleMember [-EnvironmentId] <String> [-User] <String> [-Role] <S
 ```
 
 ## DESCRIPTION
-This cmdlet assigns a user to one or more security roles in the specified Dynamics 365 ERP environment.
+Adds a member to security roles in a Dynamics 365 ERP environment.
+Invalid names and failed assignments are skipped with a message.
 
 ## EXAMPLES
 
@@ -27,21 +28,26 @@ This cmdlet assigns a user to one or more security roles in the specified Dynami
 Add-FscmSecurityRoleMember -EnvironmentId "env-123" -User "alice" -Role "Sales Clerk"
 ```
 
-This will assign the user "alice" to the "Sales Clerk" security role in the environment with the id "env-123".
+Assigns alice to the Sales Clerk security role.
+It uses -EnvironmentId to pick the target environment.
+It uses -User to match a person by UPN or user id.
+It uses -Role to name the security role to assign.
 
 ### EXAMPLE 2
 ```
 Add-FscmSecurityRoleMember -EnvironmentId "env-123" -User "alice@contoso.com" -Role "Sales Clerk", "Sales Manager"
 ```
 
-This will assign the user "alice@contoso.com" to the "Sales Clerk" and "Sales Manager" security roles in the environment with the id "env-123".
+Assigns one person to two security roles.
+It uses -EnvironmentId to pick the target environment.
+It uses -User to match a person by UPN or user id.
+It uses -Role with several names to assign each one.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The id of the environment that you want to work against.
-
-Can be either the environment name, the environment GUID (PPAC) or the LCS environment ID.
+Environment name, GUID (PPAC), or LCS id.
+Stops when no environment matches.
 
 ```yaml
 Type: String
@@ -56,9 +62,7 @@ Accept wildcard characters: False
 ```
 
 ### -User
-The user that you want to assign to the security role.
-
-Can be either the User Principal Name (UPN) or the UserId of the user in the Dynamics 365 ERP environment.
+UPN or Dynamics 365 ERP user id of the person to assign.
 
 ```yaml
 Type: String
@@ -73,14 +77,13 @@ Accept wildcard characters: False
 ```
 
 ### -Role
-The security role that you want to assign to the user.
-
-Can be either the role name or the role ID.
+One or more security role names.
+Each name must exist in the environment.
 
 ```yaml
 Type: String[]
 Parameter Sets: (All)
-Aliases: RoleName
+Aliases:
 
 Required: True
 Position: 3
@@ -96,7 +99,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### System.Void
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 
 ## RELATED LINKS
+
+[about_d365bap.tools.Fscm]()

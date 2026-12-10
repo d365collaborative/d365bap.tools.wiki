@@ -8,7 +8,7 @@ schema: 2.0.0
 # Add-FscmUserFromSecurityGroup
 
 ## SYNOPSIS
-Enables creation of users from an Entra Security Group in the Dynamics 365 ERP environment.
+Creates users from an Entra group and assigns them a security role.
 
 ## SYNTAX
 
@@ -18,9 +18,9 @@ Add-FscmUserFromSecurityGroup [-EnvironmentId] <String> [-SecurityGroup] <String
 ```
 
 ## DESCRIPTION
-This cmdlet creates users in the specified Dynamics 365 ERP environment based on the members of an Entra Security Group.
+Creates users in the selected Dynamics 365 ERP environment from the members of an Entra group, then grants them access.
 
-It will also assign the created users to a specified security role in the Dynamics 365 ERP environment.
+The environment lookup stops with an error when no environment matches.
 
 ## EXAMPLES
 
@@ -29,23 +29,27 @@ It will also assign the created users to a specified security role in the Dynami
 Add-FscmUserFromSecurityGroup -EnvironmentId "env-123" -SecurityGroup "Contoso Sales Team" -Role "Sales Clerk"
 ```
 
-This will create users in the environment with the id "env-123" based on the members of the Entra Security Group "Contoso Sales Team" and assign them to the "Sales Clerk" security role.
-It will validate users based on their UPN, and if a user is not found but a user with the same UserId exists, it will skip the user.
+It creates users from the group members.
+It uses -EnvironmentId to select the environment.
+It uses -SecurityGroup to select the Entra group.
+It uses -Role to assign the "Sales Clerk" role.
+It skips remapping because -RemapExisting is not set.
 
 ### EXAMPLE 2
 ```
 Add-FscmUserFromSecurityGroup -EnvironmentId "env-123" -SecurityGroup "Contoso Sales Team" -Role "Sales Clerk" -RemapExisting
 ```
 
-This will create users in the environment with the id "env-123" based on the members of the Entra Security Group "Contoso Sales Team" and assign them to the "Sales Clerk" security role.
-It will validate users based on their UPN, and if a user is not found but a user with the same UserId exists, it will remap the existing user to the new UPN and assign the specified security role.
+It creates users from the group members.
+It uses -EnvironmentId to select the environment.
+It uses -SecurityGroup to select the Entra group.
+It uses -Role to assign the "Sales Clerk" role.
+It remaps an existing user when -RemapExisting is set.
 
 ## PARAMETERS
 
 ### -EnvironmentId
-The id of the environment that you want to work against.
-
-Can be either the environment name, the environment GUID (PPAC) or the LCS environment ID.
+Environment name, GUID (PPAC id), or LCS environment id.
 
 ```yaml
 Type: String
@@ -60,12 +64,12 @@ Accept wildcard characters: False
 ```
 
 ### -SecurityGroup
-The name or ID of the Entra Security Group from which to create users.
+Name or id of the Entra group to read members from.
 
 ```yaml
 Type: String
 Parameter Sets: (All)
-Aliases: EntraGroup
+Aliases:
 
 Required: True
 Position: 2
@@ -75,12 +79,14 @@ Accept wildcard characters: False
 ```
 
 ### -Role
-The security role to assign to the created users.
+Name or id of the security role to assign.
+
+Default: System user
 
 ```yaml
 Type: String
 Parameter Sets: (All)
-Aliases: RoleName
+Aliases:
 
 Required: False
 Position: 3
@@ -90,11 +96,7 @@ Accept wildcard characters: False
 ```
 
 ### -RemapExisting
-Instructs the function to remap existing users to the specified security role.
-
-If a user from the Security Group is not found in the Dynamics 365 ERP environment based on the UPN, but a user with the same UserId exists, the function will - by default - skip the user.
-
-If this switch is used, it will remap the existing user to the new UPN and assign the specified security role.
+Remap an existing user with the same UserId to the new UPN.
 
 ```yaml
 Type: SwitchParameter
@@ -115,7 +117,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
+### System.Void
 ## NOTES
 Author: Mötz Jensen (@Splaxi)
 
 ## RELATED LINKS
+
+[about_d365bap.tools.Fscm]()
