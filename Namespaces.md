@@ -185,6 +185,13 @@ This is when one is working with concepts that one would normally do via the [ma
 | [Add-PpePublisher](Add-PpePublisher) | Add a publisher to a Power Platform environment. |
 | [Add-PpeSolution](Add-PpeSolution) | Add a solution to a Power Platform environment. |
 | [Get-PpeCustomApi](Get-PpeCustomApi) | Get custom APIs from a Power Platform / Dataverse environment. |
+| [Get-PpeDataLakeFolder](Get-PpeDataLakeFolder) | Get data lake folders from a Dataverse environment. |
+| [Get-PpeLinkData](Get-PpeLinkData) | Get configured Fabric and data lake links for a Power Platform environment. |
+| [Get-PpeLinkDataAvailableTable](Get-PpeLinkDataAvailableTable) | Get the tables that can be linked to Fabric or a data lake. |
+| [Get-PpeLinkDataLakeTable](Get-PpeLinkDataLakeTable) | Get the lake-side rows behind Link data configurations. |
+| [Get-PpeLinkDataSchedule](Get-PpeLinkDataSchedule) | Get the sync schedules behind Link data profiles. |
+| [Get-PpeLinkDataTable](Get-PpeLinkDataTable) | Get configured tables for Fabric and data lake links. |
+| [Get-PpeLinkDataTableState](Get-PpeLinkDataTableState) | Get the raw sync state rows for Link data tables. |
 | [Get-PpeOdata](Get-PpeOdata) | Queries a Dataverse OData entity from Power Platform. |
 | [Get-PpeOdataEntity](Get-PpeOdataEntity) | Get OData entity metadata from a Power Platform / Dataverse environment. |
 | [Get-PpeOperation](Get-PpeOperation) | Retrieves a Dataverse operation by ID. |
